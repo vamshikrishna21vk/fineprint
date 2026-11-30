@@ -92,7 +92,7 @@
         // "any dispute shall be referred to arbitration / courts at Mysuru" is a promise about the future, not a case
         if (K.k === 'case' && /\b(?:any|all|in\s+case\s+of|if\s+(?:any|there\s+is)|arising|shall\s+be\s+(?:referred|subject|settled|resolved)|jurisdiction|arbitrat\w*|resolve)\b/i.test(segAround(t, m.index, m[0].length).s) && !new RegExp(CASE_RE.source, 'i').test(segAround(t, m.index, m[0].length).s)) continue;
         if (K.k === 'case' && /\bdecree\b/i.test(m[0]) && /\b(?:partition|by\s+virtue|under\s+(?:a|the))\b/i.test(before) && !/\bsuit\b/i.test(before)) continue;
-        const clause = before.split(/[.;\n]|\bbut\b|\bhowever\b|\bexcept\b/i).pop();
+        const clause = before.replace(/\s*\n\s*(?=[a-z(])/g, ' ').split(/[.;]\s|\n\s*\n|\n(?=\s*[A-Z0-9])|\bbut\b|\bhowever\b|\bexcept\b/i).pop(); // a line wrap inside a sentence is not a break
         if (NEG_LIST.test(clause) || NEG_BEFORE.test(clause.slice(-60)) || NEG_AFTER.test(after)) { assurances.push({ at: m.index, len: m[0].length, quote: segAround(t, m.index, m[0].length).s.replace(/\s+/g, ' ').trim().slice(0, 200) }); continue; }
         push(make(K, m.index, m[0].length));
       }
@@ -198,7 +198,7 @@
     // 3. each paper's own warnings (court words are handled above)
     const SKIP = /court case or dispute|court attachment or case|stay or injunction|government or granted land words|be in court|note the court date|written reply|respond within|respond in time|this is farm land|a partition deed must be registered|power of attorney is not ownership/i;
     papers.forEach(d => (d.R.flags || []).forEach(g => { if (!g || !g.title || SKIP.test(g.title) || !['high', 'warn'].includes(g.level)) return;
-      if (g.at != null && lits.some(x => x.doc === d.i && x.at != null && Math.abs(x.at - g.at) < 200)) return; // the court finding already explains it
+      if (g.at != null && /court|dispute|stay|case|attach|objection|pending|injunction/i.test(g.title) && lits.some(x => x.doc === d.i && x.at != null && Math.abs(x.at - g.at) < 200)) return; // the court finding already explains it
       if (/owners are recorded/i.test(g.title) && sellers.length && owners.every(o => sellers.some(x => sameName(o, x.name)))) return;
       if (/farm land without a conversion/i.test(g.title)) { add({ level: 'info', block: false, k: 'paper', title: 'Farm land: only for farming until converted', text: 'Fine if you will farm it. To build a house or layout, the land must first be converted to non-farm use.', law: g.law, doc: d.i, at: g.at, len: g.len }); return; }
       const block = g.level === 'high' && /loan|agreement to buy|change of owner is not complete|minor|b-khata/i.test(g.title);
