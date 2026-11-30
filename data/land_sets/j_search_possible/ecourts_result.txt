@@ -1,0 +1,4 @@
+eCourts Services - Case Status: Search by Party Name
+State: Karnataka District: Bangalore Rural Court Complex: Devanahalli
+Sr No  Case Type/Case Number/Case Year  Petitioner Name versus Respondent Name
+1  O.S./1234/2018  Ramaiah Vs Shivanna  View

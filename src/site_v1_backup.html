@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinePrint</title>
+<meta name="description" content="Check rental agreements, loan papers and job offers for unfair clauses before you sign. Create a fair rent agreement, and calculate stamp duty, EMI and rent receipts. Free and private.">
+<meta name="theme-color" content="#0d5c4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d5c4a'/%3E%3Cpath d='M10 7h8l5 5v13H10z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.5 18.5l2.5 2.5 4.5-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a calm, trustworthy service site (think a good bank or government portal):
+   one green brand colour, plenty of white space, document text set in a serif, status shown with
+   coloured badges and a left rule. */
+:root {
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --surface-2: #f8faf9;
+  --ink: #15201c;
+  --ink-2: #4a5752;
+  --ink-3: #6c7873;
+  --line: #dfe5e2;
+  --line-2: #eef2f0;
+  --brand: #0d5c4a;
+  --brand-hover: #0a4a3b;
+  --brand-soft: #e6f1ed;
+  --on-brand: #ffffff;
+  --high: #b42318; --high-bg: #fef3f2; --high-line: #f5c2bd;
+  --warn: #a15c07; --warn-bg: #fffaeb; --warn-line: #f4dca6;
+  --ok: #067647; --ok-bg: #ecfdf3; --ok-line: #b5e6c9;
+  --mark-high: #fbd9d5; --mark-warn: #fbeab9; --mark-ok: #d3f3e1;
+  --font: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-doc: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --r: 10px;
+  --shadow: 0 1px 2px rgba(16, 24, 20, .05);
+  --shadow-lg: 0 10px 30px -12px rgba(16, 24, 20, .18);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1412; --surface: #161d1a; --surface-2: #1b2320; --ink: #e8eeeb; --ink-2: #b3bfba; --ink-3: #8b9893;
+    --line: #2a3531; --line-2: #212b27; --brand: #3fb895; --brand-hover: #5cc9a8; --brand-soft: #193029; --on-brand: #06140f;
+    --high: #ff8a80; --high-bg: #2c1715; --high-line: #5c2b27; --warn: #f5b74f; --warn-bg: #2a2114; --warn-line: #5a4419;
+    --ok: #5fd39a; --ok-bg: #132a1f; --ok-line: #1f5a3c; --mark-high: #5a2622; --mark-warn: #5a4517; --mark-ok: #1c4a33;
+    --shadow: 0 1px 2px rgba(0,0,0,.3); --shadow-lg: 0 10px 30px -12px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1412; --surface: #161d1a; --surface-2: #1b2320; --ink: #e8eeeb; --ink-2: #b3bfba; --ink-3: #8b9893;
+  --line: #2a3531; --line-2: #212b27; --brand: #3fb895; --brand-hover: #5cc9a8; --brand-soft: #193029; --on-brand: #06140f;
+  --high: #ff8a80; --high-bg: #2c1715; --high-line: #5c2b27; --warn: #f5b74f; --warn-bg: #2a2114; --warn-line: #5a4419;
+  --ok: #5fd39a; --ok-bg: #132a1f; --ok-line: #1f5a3c; --mark-high: #5a2622; --mark-warn: #5a4517; --mark-ok: #1c4a33;
+  --shadow: 0 1px 2px rgba(0,0,0,.3); --shadow-lg: 0 10px 30px -12px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.2; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--brand); text-underline-offset: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tnum { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- header ---------- */
+.hdr { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--line); }
+.hdr-in { display: flex; align-items: center; gap: 28px; height: 64px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 19px; letter-spacing: -.02em; flex: none; }
+.logo svg { width: 30px; height: 30px; }
+.nav { display: flex; gap: 2px; flex: 1; }
+.nav a { text-decoration: none; color: var(--ink-2); font-weight: 500; font-size: 15px; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
+.nav a:hover { color: var(--ink); background: var(--line-2); }
+.nav a[aria-current="page"] { color: var(--brand); background: var(--brand-soft); }
+.menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 7px; color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 8px; padding: 10px 16px; font-weight: 600; font-size: 15px; text-decoration: none; line-height: 1.2; white-space: nowrap; transition: background .15s, border-color .15s; }
+.btn .icon { width: 18px; height: 18px; }
+.btn-primary { background: var(--brand); color: var(--on-brand); }
+.btn-primary:hover { background: var(--brand-hover); }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn-secondary:hover { border-color: var(--ink-3); }
+.btn-ghost { background: none; color: var(--brand); padding: 8px 10px; }
+.btn-ghost:hover { background: var(--brand-soft); }
+.btn-sm { padding: 7px 12px; font-size: 14px; }
+.btn-lg { padding: 13px 22px; font-size: 16px; }
+.hdr .btn { flex: none; }
+
+/* ---------- page scaffolding ---------- */
+main { min-height: calc(100vh - 64px - 200px); }
+.page[hidden] { display: none; }
+.page-head { padding: 40px 0 24px; }
+.page-head h1 { font-size: clamp(28px, 3.4vw, 38px); }
+.page-head p { color: var(--ink-2); margin-top: 10px; font-size: 17px; max-width: 62ch; }
+.crumb { font-size: 14px; color: var(--ink-3); margin-bottom: 10px; }
+.section { padding-bottom: 56px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.card-pad { padding: 22px 24px; }
+.card h2 { font-size: 19px; }
+.card h3 { font-size: 16px; }
+.muted { color: var(--ink-2); }
+.small { font-size: 14px; }
+.eyebrow { font-size: 13px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.stack > * + * { margin-top: 12px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+/* ---------- home ---------- */
+.hero { background: var(--surface); border-bottom: 1px solid var(--line); }
+.hero-in { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding: 64px 0 72px; }
+.hero h1 { font-size: clamp(34px, 4.6vw, 52px); letter-spacing: -.03em; }
+.hero .lead { font-size: 19px; color: var(--ink-2); margin-top: 18px; max-width: 52ch; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.assure { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; color: var(--ink-2); }
+.assure span { display: inline-flex; align-items: center; gap: 7px; }
+.assure .icon { width: 17px; height: 17px; color: var(--brand); }
+.hero-art { position: relative; }
+.mock { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-lg); padding: 22px 24px; font-size: 14px; }
+.mock .mock-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line-2); padding-bottom: 12px; margin-bottom: 14px; }
+.mock .clause-line { font-family: var(--font-doc); font-size: 15px; line-height: 1.6; padding: 10px 0 10px 14px; border-left: 3px solid var(--line); margin-bottom: 10px; }
+.mock .clause-line.hi { border-left-color: var(--high); }
+.mock .clause-line.wa { border-left-color: var(--warn); }
+.mock .clause-line.ok { border-left-color: var(--ok); }
+.mock .note { font-family: var(--font); font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+.mock-caption { font-size: 13px; color: var(--ink-3); margin-top: 10px; text-align: center; }
+.band { padding: 64px 0; }
+.band h2 { font-size: clamp(24px, 2.6vw, 30px); }
+.band .sub { color: var(--ink-2); margin-top: 8px; max-width: 60ch; }
+.tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.tool-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+.tool-card:hover { border-color: var(--brand); box-shadow: var(--shadow-lg); }
+.tool-card .ti { width: 40px; height: 40px; border-radius: 10px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; }
+.tool-card h3 { font-size: 17px; }
+.tool-card p { color: var(--ink-2); font-size: 15px; }
+.tool-card .go { margin-top: auto; color: var(--brand); font-weight: 600; font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+.steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 28px; counter-reset: s; }
+.steps3 div { border-top: 2px solid var(--brand); padding-top: 16px; }
+.steps3 div::before { counter-increment: s; content: "Step " counter(s); display: block; font-size: 13px; font-weight: 600; color: var(--brand); margin-bottom: 6px; }
+.steps3 h3 { font-size: 17px; margin-bottom: 6px; }
+.steps3 p { color: var(--ink-2); font-size: 15px; }
+.privacy-band { background: var(--brand); color: var(--on-brand); border-radius: 14px; padding: 36px 40px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+.privacy-band h2 { color: inherit; }
+.privacy-band p { opacity: .9; margin-top: 8px; max-width: 64ch; }
+.privacy-band .btn { background: var(--on-brand); color: var(--brand); }
+
+/* ---------- forms ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label, .label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.field .hint { font-size: 13px; color: var(--ink-3); font-weight: 400; }
+.input, .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px 12px; font-size: 15px; min-width: 0; transition: border-color .15s, box-shadow .15s; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--ink-3); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.field input::placeholder, .field textarea::placeholder { color: var(--ink-3); }
+.prefix { position: relative; }
+.prefix span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-3); font-size: 15px; pointer-events: none; }
+.prefix input { padding-left: 28px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+.checkrow { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+.checkrow input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand); flex: none; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend { font-size: 15px; font-weight: 700; padding: 0; margin-bottom: 14px; float: left; width: 100%; }
+legend + * { clear: both; }
+.fs + .fs { border-top: 1px solid var(--line-2); padding-top: 20px; margin-top: 22px; }
+
+/* ---------- tabs (sub navigation) ---------- */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 24px; overflow-x: auto; }
+.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; font-weight: 600; font-size: 15px; color: var(--ink-2); white-space: nowrap; margin-bottom: -1px; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); }
+
+/* ---------- status badges ---------- */
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; border: 1px solid; }
+.badge.high { color: var(--high); background: var(--high-bg); border-color: var(--high-line); }
+.badge.medium { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-line); }
+.badge.low { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-line); }
+.badge .icon { width: 14px; height: 14px; stroke-width: 2.2; }
+
+/* ---------- check: empty state ---------- */
+.upload-card { padding: 36px; }
+.drop { border: 2px dashed var(--line); border-radius: 12px; background: var(--surface-2); padding: 44px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; transition: border-color .15s, background .15s; }
+.drop:hover, .drop.over { border-color: var(--brand); background: var(--brand-soft); }
+.drop .ic { width: 56px; height: 56px; border-radius: 14px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; margin-bottom: 6px; }
+.drop .ic .icon { width: 28px; height: 28px; }
+.drop strong { font-size: 18px; }
+.drop .muted { font-size: 15px; }
+.drop .types { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+.or { display: flex; align-items: center; gap: 14px; color: var(--ink-3); font-size: 14px; margin: 22px 0; }
+.or::before, .or::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+.paste-area textarea { min-height: 150px; font-family: var(--font-doc); font-size: 16px; line-height: 1.55; resize: vertical; }
+.paste-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+.status { font-size: 14px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; min-height: 22px; }
+.status.err { color: var(--high); }
+.status.ok { color: var(--ok); }
+.spin { width: 15px; height: 15px; border: 2px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.checks-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin-top: 16px; }
+.checks-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ink-2); }
+.checks-list .icon { color: var(--brand); width: 18px; height: 18px; margin-top: 2px; }
+ul.clean { list-style: none; margin: 0; padding: 0; }
+.check-side h3 { font-size: 16px; margin-bottom: 4px; }
+.check-empty { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; align-items: start; }
+.overlay { position: fixed; inset: 0; z-index: 90; background: rgba(13, 92, 74, .14); backdrop-filter: blur(2px); display: none; place-items: center; pointer-events: none; }
+.overlay.on { display: grid; }
+.overlay div { background: var(--surface); border: 2px dashed var(--brand); border-radius: 14px; padding: 30px 44px; font-size: 20px; font-weight: 700; color: var(--brand); box-shadow: var(--shadow-lg); }
+
+/* ---------- check: report ---------- */
+.report-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; margin-bottom: 16px; }
+.report-bar .file { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.report-bar .file .icon { color: var(--ink-3); }
+.report-bar .file b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.report-bar .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.summary { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0; overflow: hidden; margin-bottom: 16px; }
+.summary .verdict { padding: 26px 28px; border-right: 1px solid var(--line); }
+.summary .verdict h2 { font-size: 26px; margin-top: 8px; }
+.summary .verdict p { color: var(--ink-2); margin-top: 6px; }
+.meter { margin-top: 18px; }
+.meter-track { height: 8px; border-radius: 4px; background: var(--line-2); overflow: hidden; }
+.meter-fill { height: 100%; border-radius: 4px; }
+.meter-fill.high { background: var(--high); } .meter-fill.medium { background: var(--warn); } .meter-fill.low { background: var(--ok); }
+.meter-labels { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-3); margin-top: 6px; }
+.summary .stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+.stat { padding: 26px 18px; border-left: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 4px; background: none; border-top: 0; border-right: 0; border-bottom: 0; text-align: left; }
+.stat:first-child { border-left: 0; }
+.stat:hover { background: var(--surface-2); }
+.stat .n { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.stat .l { font-size: 14px; color: var(--ink-2); font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+.stat .l::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
+.stat.high .n { color: var(--high); } .stat.high .l::before { background: var(--high); }
+.stat.medium .n { color: var(--warn); } .stat.medium .l::before { background: var(--warn); }
+.stat.low .n { color: var(--ok); } .stat.low .l::before { background: var(--ok); }
+.report { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+.report-main > * + * { margin-top: 16px; }
+.terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0; margin-top: 14px; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+.term { padding: 12px 14px; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); background: none; border-top: 0; border-left: 0; text-align: left; }
+.term:hover { background: var(--surface-2); }
+.term .k { font-size: 13px; color: var(--ink-3); }
+.term .v { font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.term.flag .v { color: var(--high); }
+.apr-note { margin-top: 12px; font-size: 14px; color: var(--ink-2); background: var(--high-bg); border: 1px solid var(--high-line); border-radius: 8px; padding: 10px 12px; }
+.fix-list { margin-top: 12px; }
+.fix-list li { border-top: 1px solid var(--line-2); }
+.fix-list li:first-child { border-top: 0; }
+.fix-list button { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; background: none; border: 0; text-align: left; padding: 12px 4px; border-radius: 6px; }
+.fix-list button:hover { background: var(--surface-2); }
+.fix-list .num { font-size: 13px; font-weight: 700; color: var(--ink-3); min-width: 64px; padding-top: 1px; }
+.fix-list b { display: block; font-size: 15px; }
+.fix-list span.d { font-size: 14px; color: var(--ink-2); }
+.fix-list .icon { color: var(--ink-3); width: 18px; height: 18px; margin-top: 2px; }
+.missing-list li { display: flex; gap: 10px; font-size: 15px; padding: 6px 0; color: var(--ink-2); }
+.missing-list .icon { color: var(--warn); width: 18px; height: 18px; margin-top: 2px; }
+.clauses-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.seg { display: inline-flex; background: var(--line-2); border-radius: 8px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: none; padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.clause { border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: 8px; background: var(--surface); padding: 16px 18px; scroll-margin-top: 84px; }
+.clause.medium { border-left-color: var(--warn); }
+.clause.high { border-left-color: var(--high); }
+.clause.flash { animation: flash 1.6s ease; }
+@keyframes flash { 0%, 35% { box-shadow: 0 0 0 3px var(--brand-soft), 0 0 0 4px var(--brand); } 100% { box-shadow: none; } }
+.clause + .clause { margin-top: 10px; }
+.clause-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.clause-top .no { font-weight: 700; font-size: 15px; }
+.clause-top .cat { font-size: 13px; color: var(--ink-3); }
+.clause-top .badge { margin-left: auto; }
+.clause .orig { font-family: var(--font-doc); font-size: 16.5px; line-height: 1.6; margin-top: 10px; }
+mark { color: inherit; background: var(--mark-warn); border-radius: 3px; padding: 0 2px; }
+mark.m-high { background: var(--mark-high); }
+mark.m-ok { background: var(--mark-ok); }
+.plain { margin-top: 12px; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 12px 14px; font-size: 15px; }
+.plain .label, .ask .label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin-bottom: 4px; }
+.issues { margin-top: 12px; display: grid; gap: 8px; }
+.issue { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; font-size: 15px; }
+.issue .icon { width: 18px; height: 18px; margin-top: 2px; }
+.issue.bad .icon { color: var(--high); } .issue.warn .icon { color: var(--warn); } .issue.good .icon { color: var(--ok); }
+.issue b { font-weight: 600; }
+.ask { margin-top: 12px; border-left: 3px solid var(--brand); padding: 4px 0 4px 12px; font-size: 15px; }
+.view-plain .orig { display: none; }
+.view-plain .plain { margin-top: 10px; background: none; border: 0; padding: 0; font-family: var(--font-doc); font-size: 16.5px; }
+.view-plain .plain .label { display: none; }
+.empty-note { padding: 28px; text-align: center; color: var(--ink-2); }
+
+/* assistant */
+.assistant { position: sticky; top: 80px; display: flex; flex-direction: column; max-height: calc(100vh - 96px); }
+.as-head { padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.as-head h2 { font-size: 16px; }
+.as-head p { font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+.msgs { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-height: 200px; }
+.msg { font-size: 15px; max-width: 94%; }
+.msg.me { align-self: flex-end; background: var(--brand); color: var(--on-brand); padding: 9px 13px; border-radius: 12px 12px 4px 12px; }
+.msg.bot { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line-2); padding: 11px 13px; border-radius: 12px 12px 12px 4px; }
+.msg.bot p + p { margin-top: 8px; }
+.msg ul { margin: 6px 0 0; padding-left: 18px; }
+.msg .cref { all: unset; cursor: pointer; color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.sugg { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 12px; }
+.sugg button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 11px; font-size: 13.5px; color: var(--ink-2); }
+.sugg button:hover { border-color: var(--brand); color: var(--brand); }
+.as-form { display: flex; gap: 8px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.as-form input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; background: var(--surface); }
+.as-form input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.edit-panel textarea { min-height: 240px; }
+details.edit-panel summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 8px; }
+details.edit-panel summary::-webkit-details-marker { display: none; }
+details.edit-panel[open] summary { margin-bottom: 12px; }
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ok); font-weight: 600; }
+.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.copybox { width: 100%; min-height: 140px; margin-top: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 13px; background: var(--surface-2); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 100; }
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- create ---------- */
+.create { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 20px; align-items: start; }
+.create-form { position: sticky; top: 80px; max-height: calc(100vh - 96px); overflow-y: auto; }
+.doc-card { overflow: hidden; }
+.doc-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.doc-bar .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.paper { padding: 48px 56px; font-family: var(--font-doc); font-size: 16px; line-height: 1.7; color: var(--ink); }
+.paper h3 { font-family: var(--font-doc); text-align: center; font-size: 20px; letter-spacing: .08em; margin-bottom: 22px; font-weight: 600; }
+.paper p { margin-bottom: 12px; }
+.paper .ph { background: var(--warn-bg); color: var(--warn); border-radius: 3px; padding: 0 3px; font-family: var(--font); font-size: .9em; }
+.paper .sig { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 48px; margin-top: 48px; }
+.paper .sig div { border-top: 1px solid var(--ink-2); padding-top: 6px; font-family: var(--font); font-size: 13px; color: var(--ink-2); }
+
+/* ---------- register ---------- */
+.reg { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+ol.steps { list-style: none; counter-reset: st; margin: 0; padding: 0; }
+ol.steps li { counter-increment: st; position: relative; padding: 0 0 22px 48px; }
+ol.steps li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+ol.steps li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: var(--line-2); }
+ol.steps li:last-child::after { display: none; }
+ol.steps h3 { font-size: 16px; margin-bottom: 4px; padding-top: 4px; }
+ol.steps p { color: var(--ink-2); font-size: 15px; }
+.state-card { position: sticky; top: 80px; }
+.state-card dl { margin: 14px 0 0; }
+.state-card dt { font-size: 13px; color: var(--ink-3); font-weight: 600; margin-top: 14px; }
+.state-card dd { margin: 4px 0 0; font-size: 15px; }
+.extlink { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; word-break: break-all; }
+.extlink .icon { width: 15px; height: 15px; }
+
+/* ---------- calculators ---------- */
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.calc-wide { grid-template-columns: 1fr; }
+.result { padding: 24px; }
+.result .eyebrow { margin-bottom: 6px; }
+.result .big { font-size: 38px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.result .big small { font-size: 16px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+.rows { margin-top: 18px; border-top: 1px solid var(--line-2); }
+.rows div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line-2); font-size: 15px; }
+.rows dt { color: var(--ink-2); }
+.rows dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.split { display: flex; height: 10px; gap: 2px; border-radius: 5px; overflow: hidden; margin-top: 18px; }
+.split i { display: block; }
+.split .a { background: var(--brand); } .split .b { background: var(--warn); }
+.legend { display: flex; gap: 18px; font-size: 13px; color: var(--ink-2); margin-top: 8px; flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--brand); margin-right: 6px; vertical-align: -1px; }
+.legend span.b::before { background: var(--warn); }
+.callout { margin-top: 16px; padding: 12px 14px; border-radius: 8px; font-size: 15px; border: 1px solid; }
+.callout.high { color: var(--high); background: var(--high-bg); border-color: var(--high-line); }
+.callout.medium { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-line); }
+.callout.low { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-line); }
+.fineprint-note { font-size: 13px; color: var(--ink-3); margin-top: 14px; }
+.placeholder-result { color: var(--ink-3); font-size: 15px; padding: 8px 0; }
+.receipts { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; margin-top: 16px; }
+.receipt { border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; background: var(--surface); font-size: 14px; line-height: 1.6; break-inside: avoid; }
+.receipt .rh { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line-2); padding-bottom: 8px; margin-bottom: 10px; }
+.receipt .rh b { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+.receipt .rh span { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.receipt .amt { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 4px 0; }
+.receipt .sign { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; font-size: 12px; color: var(--ink-3); gap: 10px; }
+.receipt .sign span { border-top: 1px solid var(--ink-3); padding-top: 4px; min-width: 120px; text-align: center; }
+.receipt .stampbox { width: 56px; height: 56px; border: 1px dashed var(--ink-3); display: grid; place-items: center; font-size: 10px; text-align: center; line-height: 1.2; }
+.warnline { color: var(--warn); font-size: 14px; margin-top: 12px; display: flex; gap: 8px; }
+.warnline .icon { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+
+/* ---------- checklists ---------- */
+.cl-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.progress { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink-2); flex: 1; min-width: 220px; }
+.progress .meter-track { flex: 1; max-width: 320px; }
+.progress .meter-fill { background: var(--brand); }
+.cl-group + .cl-group { margin-top: 24px; }
+.cl-group h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); margin-bottom: 6px; }
+.cl-item { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-2); cursor: pointer; }
+.cl-item input { width: 18px; height: 18px; accent-color: var(--brand); margin-top: 2px; }
+.cl-item b { font-weight: 600; }
+.cl-item p { font-size: 14.5px; color: var(--ink-2); margin-top: 2px; }
+.cl-item.done b { color: var(--ink-3); text-decoration: line-through; }
+
+/* ---------- help ---------- */
+.help-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.help-card { padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+.help-card .num { font-size: 26px; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.help-card h3 { font-size: 16px; }
+.help-card p { font-size: 14.5px; color: var(--ink-2); }
+.gloss { margin: 14px 0 0; }
+.gloss div { padding: 12px 0; border-bottom: 1px solid var(--line-2); }
+.gloss dt { font-weight: 700; }
+.gloss dd { margin: 3px 0 0; color: var(--ink-2); font-size: 15px; }
+.faq details { border-bottom: 1px solid var(--line-2); }
+.faq summary { cursor: pointer; padding: 14px 28px 14px 0; font-weight: 600; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 20px; color: var(--ink-3); font-weight: 400; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding: 0 0 14px; color: var(--ink-2); font-size: 15px; }
+
+/* ---------- prose (privacy) ---------- */
+.prose { max-width: 760px; }
+.prose h2 { font-size: 20px; margin: 28px 0 8px; }
+.prose p, .prose li { color: var(--ink-2); }
+.prose p + p { margin-top: 10px; }
+.prose ul { padding-left: 20px; }
+
+/* ---------- footer ---------- */
+.ftr { background: var(--surface); border-top: 1px solid var(--line); margin-top: 24px; }
+.ftr-in { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; padding: 44px 0 28px; }
+.ftr p { font-size: 14px; color: var(--ink-2); margin-top: 10px; max-width: 34ch; }
+.ftr h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin-bottom: 10px; }
+.ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ftr a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+.ftr a:hover { color: var(--brand); text-decoration: underline; }
+.ftr-bottom { border-top: 1px solid var(--line-2); padding: 18px 0 26px; font-size: 13px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  .nav a { padding: 8px 9px; font-size: 14.5px; }
+  .hdr .btn { display: none; }
+}
+@media (max-width: 960px) {
+  .menu-btn { display: inline-flex; }
+  .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; padding: 8px 16px 16px; box-shadow: var(--shadow-lg); }
+  .nav.open { display: flex; }
+  .nav a { padding: 12px; font-size: 16px; }
+  .hero-in, .check-empty, .report, .create, .reg, .calc, .summary { grid-template-columns: 1fr; }
+  .summary .verdict { border-right: 0; border-bottom: 1px solid var(--line); }
+  .assistant, .create-form, .state-card { position: static; max-height: none; }
+  .msgs { max-height: 360px; }
+  .tools-grid, .help-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ftr-in { grid-template-columns: 1fr 1fr; }
+  .hero-art { display: none; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .tools-grid, .help-grid, .steps3, .form-grid, .grid-2, .checks-list { grid-template-columns: 1fr; }
+  .form-grid .full { grid-column: auto; }
+  .upload-card, .card-pad { padding: 18px; }
+  .paper { padding: 26px 20px; }
+  .privacy-band { grid-template-columns: 1fr; padding: 28px 24px; }
+  .summary .stats { grid-template-columns: repeat(3, 1fr); }
+  .stat { padding: 18px 12px; }
+  .stat .n { font-size: 26px; }
+  .result .big { font-size: 30px; }
+  .ftr-in { grid-template-columns: 1fr; }
+}
+@media print {
+  .hdr, .ftr, .page-head, .create-form, .doc-bar, .tabs, .calc > :not(.print-area), .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card { border: 0; box-shadow: none; }
+  .create { display: block; }
+  .paper { padding: 0; }
+  .paper .ph { background: none; color: #000; }
+}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-check-doc" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M9 17h6M9 13h6"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10"/><path d="M2.5 10L12 4l9.5 6z"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+    <symbol id="i-ok-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  </defs>
+</svg>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#home" aria-label="FinePrint home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--brand)"/><path d="M10 7h8l5 5v13H10z" fill="none" stroke="var(--on-brand)" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 18.5l2.5 2.5 4.5-5" fill="none" stroke="var(--on-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      FinePrint
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#check">Check agreement</a>
+      <a href="#create">Create agreement</a>
+      <a href="#register">Registration</a>
+      <a href="#calculators">Calculators</a>
+      <a href="#checklists">Checklists</a>
+      <a href="#help">Help</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#check"><svg class="icon"><use href="#i-upload"/></svg>Upload agreement</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- =================== HOME =================== -->
+<section class="page" id="page-home" data-title="FinePrint: check agreements before you sign">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <h1>Read the fine print before you sign.</h1>
+        <p class="lead">Upload a rental agreement, loan document or job offer. FinePrint points out the clauses that can cost you money, explains them in plain English, and tells you what to ask the other side to change.</p>
+        <div class="ctas">
+          <a class="btn btn-primary btn-lg" href="#check"><svg class="icon"><use href="#i-upload"/></svg>Check an agreement</a>
+          <a class="btn btn-secondary btn-lg" href="#create">Create a rental agreement</a>
+        </div>
+        <div class="assure">
+          <span><svg class="icon"><use href="#i-lock"/></svg>Files never leave your device</span>
+          <span><svg class="icon"><use href="#i-tick"/></svg>Free, no sign-up</span>
+          <span><svg class="icon"><use href="#i-file"/></svg>PDF, Word or text</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-top"><b>What a report looks like</b><span class="badge high">3 to fix</span></div>
+          <div class="clause-line hi">The deposit shall stand forfeited if the tenant leaves before 11 months.<div class="note">You lose the whole deposit. Ask for a limit of one month's rent.</div></div>
+          <div class="clause-line wa">Rent may be increased at the owner's sole discretion.<div class="note">Only the owner decides. Ask for a fixed cap, such as 5%.</div></div>
+          <div class="clause-line ok">Either party may end the agreement with one month's written notice.<div class="note">Fair. The same rule applies to both sides.</div></div>
+        </div>
+        <p class="mock-caption">Illustration of a FinePrint report</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>Everything for renting, borrowing and buying</h2>
+      <p class="sub">Practical tools for the paperwork most people sign without reading.</p>
+      <div class="tools-grid">
+        <a class="card tool-card" href="#check"><span class="ti"><svg class="icon"><use href="#i-check-doc"/></svg></span><h3>Check an agreement</h3><p>Find unfair clauses in rent agreements, loan papers, app terms and offer letters.</p><span class="go">Check now <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+        <a class="card tool-card" href="#create"><span class="ti"><svg class="icon"><use href="#i-pen"/></svg></span><h3>Create a rental agreement</h3><p>A balanced 11-month agreement you can download, print on stamp paper and sign.</p><span class="go">Create <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+        <a class="card tool-card" href="#register"><span class="ti"><svg class="icon"><use href="#i-landmark"/></svg></span><h3>Registration guide</h3><p>How to pay stamp duty and register, with the official portal for your state.</p><span class="go">Read the guide <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+        <a class="card tool-card" href="#calculators"><span class="ti"><svg class="icon"><use href="#i-calc"/></svg></span><h3>Calculators</h3><p>Stamp duty, home loan EMI, the true cost of a loan, deposit check and HRA rent receipts.</p><span class="go">Open calculators <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+        <a class="card tool-card" href="#checklists"><span class="ti"><svg class="icon"><use href="#i-list"/></svg></span><h3>Checklists</h3><p>Step-by-step lists for renting a home, letting your home and buying a flat.</p><span class="go">View checklists <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+        <a class="card tool-card" href="#help"><span class="ti"><svg class="icon"><use href="#i-help"/></svg></span><h3>Help and legal terms</h3><p>Where to complain, what common legal words mean, and answers to frequent questions.</p><span class="go">Get help <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>How checking works</h2>
+      <div class="steps3">
+        <div><h3>Upload or paste</h3><p>Add a PDF, Word file or the text of your agreement. It is read inside your browser.</p></div>
+        <div><h3>Review the report</h3><p>Each clause is rated, risky wording is highlighted, and every clause is rewritten in plain English.</p></div>
+        <div><h3>Ask for changes</h3><p>Copy a ready-made list of changes to send to the owner, lender or employer before you sign.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="privacy-band">
+        <div><h2>Your documents stay with you</h2><p>FinePrint has no server that stores files. Agreements are processed on your own device and disappear when you close the page. There are no accounts, no tracking and no ads.</p></div>
+        <a class="btn btn-lg" href="#privacy">Privacy &amp; terms</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CHECK =================== -->
+<section class="page" id="page-check" data-title="Check an agreement · FinePrint" hidden>
+  <div class="wrap">
+    <div class="page-head" id="checkHead">
+      <h1>Check an agreement</h1>
+      <p>Upload the agreement you have been asked to sign. You will get a clause-by-clause report in a few seconds.</p>
+    </div>
+
+    <div id="checkEmpty" class="section">
+      <div class="check-empty">
+        <div class="card upload-card">
+          <label class="drop" id="drop" for="fileIn">
+            <span class="ic"><svg class="icon"><use href="#i-upload"/></svg></span>
+            <strong>Drag and drop your agreement here</strong>
+            <span class="muted">or <u>browse your files</u></span>
+            <span class="types">PDF, Word (.docx) or text file</span>
+            <input type="file" id="fileIn" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
+          </label>
+          <div class="or">or paste the text</div>
+          <div class="field paste-area">
+            <label for="pasteText" class="sr-only">Agreement text</label>
+            <textarea id="pasteText" placeholder="Paste the full text of the agreement here"></textarea>
+          </div>
+          <div class="paste-actions">
+            <span class="status" id="status" role="status"></span>
+            <button class="btn btn-primary" id="analyseBtn" type="button">Check agreement</button>
+          </div>
+        </div>
+        <aside class="card card-pad check-side">
+          <h3>What FinePrint looks for</h3>
+          <ul class="clean checks-list" style="grid-template-columns:1fr">
+            <li><svg class="icon"><use href="#i-tick"/></svg>Deposits you could lose, and refund deadlines</li>
+            <li><svg class="icon"><use href="#i-tick"/></svg>Lock-in periods and one-sided notice rules</li>
+            <li><svg class="icon"><use href="#i-tick"/></svg>Penalties, late fees and hidden charges</li>
+            <li><svg class="icon"><use href="#i-tick"/></svg>Who pays for repairs and maintenance</li>
+            <li><svg class="icon"><use href="#i-tick"/></svg>Rent or interest increases at the other side's will</li>
+            <li><svg class="icon"><use href="#i-tick"/></svg>Access to your phone, data and photos</li>
+            <li><svg class="icon"><use href="#i-tick"/></svg>Bonds, non-compete and certificate retention</li>
+            <li><svg class="icon"><use href="#i-tick"/></svg>Protections that are missing</li>
+          </ul>
+          <p class="small muted" style="margin-top:16px;display:flex;gap:8px"><svg class="icon" style="width:18px;height:18px;color:var(--brand)"><use href="#i-lock"/></svg>Your file is read on this device and is never uploaded.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div id="checkReport" class="section" hidden>
+      <div class="card report-bar">
+        <div class="file"><svg class="icon"><use href="#i-file"/></svg><div style="min-width:0"><b id="repName">Agreement</b><div class="small muted" id="repMeta"></div></div></div>
+        <div class="actions">
+          <button class="btn btn-secondary btn-sm" type="button" id="btnCopyAsks"><svg class="icon"><use href="#i-copy"/></svg>Copy changes to request</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="btnDownloadReport"><svg class="icon"><use href="#i-download"/></svg>Download report</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnNew"><svg class="icon"><use href="#i-refresh"/></svg>Check another</button>
+        </div>
+      </div>
+      <div id="copyFallback"></div>
+
+      <div class="card summary" id="summary"></div>
+
+      <div class="report">
+        <div class="report-main">
+          <div class="card card-pad" id="termsCard"></div>
+          <div class="card card-pad" id="fixCard"></div>
+          <div class="card card-pad" id="missingCard"></div>
+          <div class="card card-pad">
+            <div class="clauses-head">
+              <h2>All clauses</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <div class="seg" role="group" aria-label="Filter clauses" id="filter">
+                  <button type="button" data-f="all" aria-pressed="true">All</button>
+                  <button type="button" data-f="high" aria-pressed="false">High risk</button>
+                  <button type="button" data-f="medium" aria-pressed="false">Review</button>
+                  <button type="button" data-f="low" aria-pressed="false">OK</button>
+                </div>
+                <div class="seg" role="group" aria-label="Text shown" id="textview">
+                  <button type="button" data-v="both" aria-pressed="true">Original + plain</button>
+                  <button type="button" data-v="plain" aria-pressed="false">Plain only</button>
+                </div>
+              </div>
+            </div>
+            <div id="clauses" style="margin-top:16px"></div>
+          </div>
+          <details class="card card-pad edit-panel">
+            <summary><svg class="icon"><use href="#i-edit"/></svg>Edit the agreement text <span class="live" style="margin-left:auto">Report updates as you type</span></summary>
+            <div class="field"><label for="editText" class="sr-only">Agreement text</label><textarea id="editText"></textarea></div>
+          </details>
+        </div>
+        <aside class="card assistant" aria-label="Ask about this agreement">
+          <div class="as-head"><h2>Ask about this agreement</h2><p>Answers are based only on the clauses in your document.</p></div>
+          <div class="msgs" id="msgs" aria-live="polite"></div>
+          <div class="sugg" id="sugg"></div>
+          <form class="as-form" id="askForm">
+            <label for="askInput" class="sr-only">Your question</label>
+            <input id="askInput" autocomplete="off" placeholder="Type a question">
+            <button class="btn btn-primary btn-sm" type="submit" aria-label="Send"><svg class="icon"><use href="#i-send"/></svg></button>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CREATE =================== -->
+<section class="page" id="page-create" data-title="Create a rental agreement · FinePrint" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Create a rental agreement</h1>
+      <p>Fill in the details to get a fair 11-month agreement that protects both the owner and the tenant. Download it, print it on stamp paper or attach it to an e-stamp certificate, and sign with two witnesses.</p>
+    </div>
+    <div class="create section">
+      <form class="card card-pad create-form" id="makeForm" autocomplete="off">
+        <fieldset class="fs"><legend>Parties and property</legend>
+          <div class="form-grid">
+            <div class="field"><label for="m-owner">Owner's full name</label><input id="m-owner" placeholder="As on ID proof"></div>
+            <div class="field"><label for="m-tenant">Tenant's full name</label><input id="m-tenant" placeholder="As on ID proof"></div>
+            <div class="field full"><label for="m-address">Property address</label><input id="m-address" placeholder="Flat or house number, building, area, city, PIN"></div>
+            <div class="field"><label for="m-city">City</label><input id="m-city" placeholder="For jurisdiction"></div>
+            <div class="field"><label for="m-start">Start date</label><input id="m-start" type="date"></div>
+          </div>
+        </fieldset>
+        <fieldset class="fs"><legend>Rent and deposit</legend>
+          <div class="form-grid">
+            <div class="field"><label for="m-rent">Monthly rent</label><div class="prefix"><span>₹</span><input id="m-rent" type="number" min="0" step="500" inputmode="numeric"></div></div>
+            <div class="field"><label for="m-due">Due by day</label><input id="m-due" type="number" min="1" max="28" value="5" inputmode="numeric"></div>
+            <div class="field"><label for="m-dep">Deposit <span class="hint">(months of rent)</span></label><input id="m-dep" type="number" min="0" max="12" step="0.5" value="2"></div>
+            <div class="field"><label for="m-refund">Refund within <span class="hint">(days)</span></label><input id="m-refund" type="number" min="1" max="60" value="15"></div>
+            <div class="field"><label for="m-maint">Society maintenance</label><select id="m-maint"><option value="owner">Paid by owner</option><option value="tenant">Paid by tenant</option></select></div>
+            <div class="field"><label for="m-hike">Max increase on renewal</label><div class="prefix"><input id="m-hike" type="number" min="0" max="15" value="5" style="padding-left:12px"></div></div>
+          </div>
+        </fieldset>
+        <fieldset class="fs"><legend>Terms</legend>
+          <div class="form-grid">
+            <div class="field"><label for="m-lock">Lock-in <span class="hint">(months, both sides)</span></label><input id="m-lock" type="number" min="0" max="11" value="3"></div>
+            <div class="field"><label for="m-notice">Notice <span class="hint">(months)</span></label><input id="m-notice" type="number" min="1" max="3" value="1"></div>
+            <div class="field"><label for="m-repair">Tenant pays repairs up to</label><div class="prefix"><span>₹</span><input id="m-repair" type="number" min="0" step="500" value="1000"></div></div>
+            <div class="field"><label for="m-furn">Furnishing</label><select id="m-furn"><option value="unfurnished">Unfurnished</option><option value="semi">Semi-furnished</option><option value="full">Fully furnished</option></select></div>
+          </div>
+          <div class="stack" style="margin-top:16px">
+            <label class="checkrow"><input type="checkbox" id="m-pets">Pets allowed</label>
+            <label class="checkrow"><input type="checkbox" id="m-sublet">Subletting allowed with the owner's written consent</label>
+            <label class="checkrow"><input type="checkbox" id="m-police" checked>Include tenant police verification</label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="card doc-card">
+        <div class="doc-bar">
+          <span id="makeStatus" class="badge medium">Fill in the details</span>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm" type="button" id="makeCheck">Check this agreement</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="makePrint"><svg class="icon"><use href="#i-print"/></svg>Print</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="makeCopy"><svg class="icon"><use href="#i-copy"/></svg>Copy</button>
+            <button class="btn btn-primary btn-sm" type="button" id="makeDownload"><svg class="icon"><use href="#i-download"/></svg>Download (.doc)</button>
+          </div>
+        </div>
+        <div class="paper" id="makeDoc" aria-live="polite"></div>
+        <div id="makeNote" class="no-print" style="padding:0 16px 16px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== REGISTER =================== -->
+<section class="page" id="page-register" data-title="Registration and stamp duty guide · FinePrint" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Registration and stamp duty</h1>
+      <p>What to do, in order, after you agree the terms. Choose your state for its rules and official websites.</p>
+    </div>
+    <div class="reg section">
+      <div>
+        <div class="tabs" role="tablist" id="regTabs">
+          <button role="tab" type="button" aria-selected="true" data-t="rent">Rental agreement</button>
+          <button role="tab" type="button" aria-selected="false" data-t="buy">Buying a property</button>
+        </div>
+        <div class="card card-pad" id="regRent">
+          <ol class="steps">
+            <li><h3>Decide the term</h3><p>Under Section 17 of the Registration Act, 1908, a lease for more than one year, or from year to year, must be registered. That is why most rental agreements run for 11 months. Some states require registration for every agreement; see your state on the right.</p></li>
+            <li><h3>Pay stamp duty</h3><p>Buy an e-stamp certificate or non-judicial stamp paper of the correct value. Stamp duty depends on the rent, deposit and term, and differs by state; use the calculator on your state's portal. An under-stamped agreement can attract a penalty and is weak evidence in court.</p></li>
+            <li><h3>Print and sign</h3><p>Print the agreement on the stamp paper or attach it to the e-stamp certificate. The owner and the tenant sign every page, with two witnesses at the end.</p></li>
+            <li><h3>Register it, if required</h3><p>Book an appointment at the Sub-Registrar office, or use online registration where your state offers it. Both parties and two witnesses need ID proof.</p></li>
+            <li><h3>Complete police verification</h3><p>Many cities require the owner to submit the tenant's details, ID and photograph to the local police, usually online through the state police citizen portal.</p></li>
+            <li><h3>Keep the records</h3><p>Both parties keep a signed copy, the deposit receipt, ID copies and an inventory of furniture and fittings signed on move-in day.</p></li>
+          </ol>
+        </div>
+        <div class="card card-pad" id="regBuy" hidden>
+          <ol class="steps">
+            <li><h3>Verify the property</h3><p>Check the project on the state RERA website, the title documents, the encumbrance certificate and the approvals. The <a href="#checklists">buying checklist</a> lists every document.</p></li>
+            <li><h3>Sign the agreement for sale</h3><p>Signed when you pay the advance. For flats under construction, the terms must follow the RERA rules of your state. Check it with FinePrint before signing.</p></li>
+            <li><h3>Pay stamp duty and registration fee</h3><p>Charged on the higher of the agreed price and the government value of the property (circle rate, ready reckoner or guidance value). Most states accept payment online. Estimate it with the <a href="#calculators">stamp duty calculator</a>.</p></li>
+            <li><h3>Register the sale deed</h3><p>At the Sub-Registrar office with the seller, two witnesses, Aadhaar and PAN. Ownership passes to you only when the sale deed is registered.</p></li>
+            <li><h3>Update the records</h3><p>Apply for mutation (khata transfer) with the local body so property tax is in your name, and move the electricity and water connections.</p></li>
+          </ol>
+        </div>
+      </div>
+      <aside class="card card-pad state-card">
+        <div class="field"><label for="regState">Your state</label><select id="regState"></select></div>
+        <dl id="regInfo"></dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CALCULATORS =================== -->
+<section class="page" id="page-calculators" data-title="Calculators · FinePrint" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Calculators</h1>
+      <p>Quick, accurate numbers for renting, borrowing and buying. Results update as you type.</p>
+    </div>
+    <div class="section">
+      <div class="tabs" role="tablist" id="calcTabs">
+        <button role="tab" type="button" aria-selected="true" data-c="stamp">Stamp duty</button>
+        <button role="tab" type="button" aria-selected="false" data-c="emi">Home loan EMI</button>
+        <button role="tab" type="button" aria-selected="false" data-c="apr">True cost of a loan</button>
+        <button role="tab" type="button" aria-selected="false" data-c="dep">Deposit check</button>
+        <button role="tab" type="button" aria-selected="false" data-c="rr">Rent receipts</button>
+      </div>
+
+      <div class="calc" data-calc="stamp">
+        <div class="card card-pad">
+          <h2>Stamp duty and registration</h2>
+          <p class="small muted" style="margin:4px 0 18px">For buying a residential property.</p>
+          <div class="form-grid">
+            <div class="field"><label for="sd-state">State</label><select id="sd-state"></select></div>
+            <div class="field"><label for="sd-buyer">Buyer</label><select id="sd-buyer"><option value="m">Man</option><option value="f">Woman</option><option value="j">Joint (man and woman)</option></select></div>
+            <div class="field"><label for="sd-price">Agreed price</label><div class="prefix"><span>₹</span><input id="sd-price" type="number" min="0" step="100000" inputmode="numeric" placeholder="0"></div></div>
+            <div class="field"><label for="sd-circle">Government value <span class="hint">(optional)</span></label><div class="prefix"><span>₹</span><input id="sd-circle" type="number" min="0" step="100000" inputmode="numeric" placeholder="Circle rate value"></div></div>
+            <div class="field"><label for="sd-rate">Stamp duty rate (%)</label><input id="sd-rate" type="number" min="0" max="15" step="0.1"></div>
+            <div class="field"><label for="sd-reg">Registration fee (%)</label><input id="sd-reg" type="number" min="0" max="5" step="0.1"></div>
+          </div>
+        </div>
+        <div class="card result" id="sd-out"></div>
+      </div>
+
+      <div class="calc" data-calc="emi" hidden>
+        <div class="card card-pad">
+          <h2>Home loan EMI</h2>
+          <p class="small muted" style="margin:4px 0 18px">Monthly instalment on a reducing-balance loan.</p>
+          <div class="form-grid">
+            <div class="field full"><label for="emi-p">Loan amount</label><div class="prefix"><span>₹</span><input id="emi-p" type="number" min="0" step="100000" inputmode="numeric" placeholder="0"></div></div>
+            <div class="field"><label for="emi-r">Interest rate (% a year)</label><input id="emi-r" type="number" min="0" max="30" step="0.05" placeholder="e.g. 8.5"></div>
+            <div class="field"><label for="emi-y">Tenure (years)</label><input id="emi-y" type="number" min="1" max="30" placeholder="e.g. 20"></div>
+          </div>
+        </div>
+        <div class="card result" id="emi-out"></div>
+      </div>
+
+      <div class="calc" data-calc="apr" hidden>
+        <div class="card card-pad">
+          <h2>True cost of a personal or app loan</h2>
+          <p class="small muted" style="margin:4px 0 18px">Lenders often quote a monthly or flat rate. This works out the real yearly rate (APR) from what you receive and what you repay.</p>
+          <div class="form-grid">
+            <div class="field"><label for="apr-p">Loan amount</label><div class="prefix"><span>₹</span><input id="apr-p" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></div></div>
+            <div class="field"><label for="apr-fee">Processing fee (%)</label><input id="apr-fee" type="number" min="0" max="20" step="0.5" placeholder="0"></div>
+            <div class="field"><label for="apr-emi">EMI</label><div class="prefix"><span>₹</span><input id="apr-emi" type="number" min="0" step="100" inputmode="numeric" placeholder="0"></div></div>
+            <div class="field"><label for="apr-n">Number of EMIs</label><input id="apr-n" type="number" min="1" max="360" placeholder="e.g. 12"></div>
+          </div>
+        </div>
+        <div class="card result" id="apr-out"></div>
+      </div>
+
+      <div class="calc" data-calc="dep" hidden>
+        <div class="card card-pad">
+          <h2>Is the deposit fair?</h2>
+          <p class="small muted" style="margin:4px 0 18px">Compare the security deposit you are asked for with the monthly rent.</p>
+          <div class="form-grid">
+            <div class="field"><label for="dep-rent">Monthly rent</label><div class="prefix"><span>₹</span><input id="dep-rent" type="number" min="0" step="500" inputmode="numeric" placeholder="0"></div></div>
+            <div class="field"><label for="dep-amt">Deposit asked</label><div class="prefix"><span>₹</span><input id="dep-amt" type="number" min="0" step="5000" inputmode="numeric" placeholder="0"></div></div>
+          </div>
+        </div>
+        <div class="card result" id="dep-out"></div>
+      </div>
+
+      <div class="calc calc-wide" data-calc="rr" hidden>
+        <div class="card card-pad no-print">
+          <h2>Rent receipts for HRA</h2>
+          <p class="small muted" style="margin:4px 0 18px">Employers ask for monthly rent receipts to give the HRA tax exemption. Fill in the details, then print or download, and have the owner sign each receipt.</p>
+          <div class="form-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+            <div class="field"><label for="rr-tenant">Tenant name</label><input id="rr-tenant"></div>
+            <div class="field"><label for="rr-owner">Owner name</label><input id="rr-owner"></div>
+            <div class="field"><label for="rr-pan">Owner PAN</label><input id="rr-pan" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase"></div>
+            <div class="field"><label for="rr-rent">Monthly rent</label><div class="prefix"><span>₹</span><input id="rr-rent" type="number" min="0" step="500" inputmode="numeric"></div></div>
+            <div class="field" style="grid-column:span 2"><label for="rr-addr">Address of the rented property</label><input id="rr-addr"></div>
+            <div class="field"><label for="rr-from">From</label><input id="rr-from" type="month"></div>
+            <div class="field"><label for="rr-to">To</label><input id="rr-to" type="month"></div>
+            <div class="field"><label for="rr-mode">Paid by</label><select id="rr-mode"><option>Bank transfer</option><option>UPI</option><option>Cheque</option><option>Cash</option></select></div>
+          </div>
+          <div id="rr-warn"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+            <button class="btn btn-primary btn-sm" type="button" id="rr-download"><svg class="icon"><use href="#i-download"/></svg>Download (.doc)</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="rr-print"><svg class="icon"><use href="#i-print"/></svg>Print</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="rr-copy"><svg class="icon"><use href="#i-copy"/></svg>Copy</button>
+          </div>
+          <div id="rr-note"></div>
+        </div>
+        <div class="receipts print-area" id="rr-out"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CHECKLISTS =================== -->
+<section class="page" id="page-checklists" data-title="Checklists · FinePrint" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Checklists</h1>
+      <p>Work through each step and tick it off. Your progress is saved on this device only.</p>
+    </div>
+    <div class="section">
+      <div class="tabs" role="tablist" id="clTabs"></div>
+      <div class="card card-pad">
+        <div class="cl-head"><div class="progress" id="clProgress"></div><button class="btn btn-ghost btn-sm" type="button" id="clReset">Clear ticks</button></div>
+        <div id="clBody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== HELP =================== -->
+<section class="page" id="page-help" data-title="Help and legal terms · FinePrint" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Help and legal terms</h1>
+      <p>Where to go when something goes wrong, what common terms mean, and answers to frequent questions.</p>
+    </div>
+    <div class="section">
+      <h2 style="font-size:20px;margin-bottom:14px">Where to complain</h2>
+      <div class="help-grid" id="helpGrid"></div>
+      <div class="grid-2" style="margin-top:32px;align-items:start">
+        <div class="card card-pad">
+          <h2>Legal terms explained</h2>
+          <div class="field" style="margin-top:14px"><label for="gSearch" class="sr-only">Search terms</label><input id="gSearch" type="search" placeholder="Search a term, e.g. encumbrance"></div>
+          <dl class="gloss" id="gloss"></dl>
+        </div>
+        <div class="card card-pad">
+          <h2>Frequently asked questions</h2>
+          <div class="faq" id="faq" style="margin-top:6px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PRIVACY =================== -->
+<section class="page" id="page-privacy" data-title="Privacy and terms · FinePrint" hidden>
+  <div class="wrap">
+    <div class="page-head"><h1>Privacy and terms</h1><p>Short and plain, like everything else here.</p></div>
+    <div class="card card-pad prose section" style="margin-bottom:56px">
+      <h2 style="margin-top:0">Your documents</h2>
+      <p>Files you upload and text you paste are read by code running in your own browser. They are not sent to any server, stored, or shared. When you close or reload the page, they are gone.</p>
+      <h2>What is saved on your device</h2>
+      <p>Only your checklist ticks are saved, in your browser's local storage, so your progress is still there next time. You can remove them with "Clear ticks" or by clearing your browser data.</p>
+      <h2>No tracking</h2>
+      <p>FinePrint has no accounts, no advertising and no analytics. Fonts may be loaded from Google Fonts when you are online.</p>
+      <h2>Not legal advice</h2>
+      <p>FinePrint gives general information to help you understand documents. It can miss things or misread unusual wording, and it does not replace a lawyer. For a high-value or complex agreement, have it reviewed by an advocate.</p>
+      <h2>Rates and rules</h2>
+      <p>Stamp duty, registration fees and state rules change through state budgets and notifications. Figures here are typical rates checked in November 2026; always confirm the final amount on your state's official portal before paying.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-in">
+      <div>
+        <a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--brand)"/><path d="M10 7h8l5 5v13H10z" fill="none" stroke="var(--on-brand)" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 18.5l2.5 2.5 4.5-5" fill="none" stroke="var(--on-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>FinePrint</a>
+        <p>Understand agreements before you sign them. Free, private, and built for India.</p>
+      </div>
+      <div><h4>Tools</h4><ul><li><a href="#check">Check an agreement</a></li><li><a href="#create">Create a rental agreement</a></li><li><a href="#calculators">Calculators</a></li></ul></div>
+      <div><h4>Guides</h4><ul><li><a href="#register">Registration and stamp duty</a></li><li><a href="#checklists">Checklists</a></li><li><a href="#help">Help and legal terms</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="#privacy">Privacy and terms</a></li></ul></div>
+    </div>
+    <div class="ftr-bottom"><span>&copy; <span id="yr">2026</span> FinePrint. General information, not legal advice.</span><span>Your files never leave your device.</span></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" aria-hidden="true"><div>Drop to check this agreement</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>/*__JSZIP__*/</script>
+<script type="module">/*__PDFWORKER__*/</script>
+<script type="module">/*__PDFJS__*/</script>
+<script>
+/*__ENGINE__*/
+</script>
+<script>
+/*__DATA__*/
+</script>
+<script>
+/*__SITEJS__*/
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+TERMS OF USE - PAYKARO WALLET
+
+These Terms of Use govern your use of the PayKaro mobile application operated by PayKaro Digital Private Limited, a company incorporated in India having its registered office at HSR Layout, Bengaluru ("PayKaro", "we", "us").
+
+1. Eligibility: You must be at least 18 years old and a resident of India to use the Services.
+
+2. KYC: You agree to complete KYC as required by the Reserve Bank of India before using wallet services.
+
+3. Permissions: By installing the app, you allow us to access your contacts, SMS messages, location and photo gallery at all times, even when the app is not in use.
+
+4. Charges: We may introduce or change fees for any service at any time without notice to you.
+
+5. Account Suspension: We may suspend or close your wallet at our sole discretion without giving any reason, and any balance may be held until our investigation is complete.
+
+6. Liability: Our total liability to you for any claim shall not exceed Rs. 100.
+
+7. Grievance: You may contact our Grievance Officer at grievance@paykaro.example within 30 days, and we will respond within 15 days.
+
+8. Governing Law: These Terms are governed by the laws of India and the courts at Bengaluru shall have jurisdiction.

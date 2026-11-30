@@ -1,0 +1,111 @@
+{
+ "bl_ec_attachment": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "attachment",
+    "caseNo": "O.S. 3321/2022"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "bl_clean_urban": {
+  "verdict": "amber",
+  "lit": [],
+  "issues": [],
+  "search": {}
+ },
+ "bl_hc_writ": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "injunction",
+    "status": "pending",
+    "caseNo": "W.P. 18456/2020"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "bl_disposed_rts": {
+  "verdict": "amber",
+  "lit": [
+   {
+    "k": "mutation",
+    "status": "closed"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "bl_kannada_acq": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "acquisition"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "bl_partition_decree_closed": {
+  "verdict": "amber",
+  "lit": [
+   {
+    "k": "partition",
+    "status": "closed",
+    "caseNo": "O.S. 56/2001"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "bl_sarfaesi_auction": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "bank"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "bl_specific_perf": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "agreement",
+    "status": "pending",
+    "caseNo": "O.S. 902/2023"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "bl_clean_no_dispute_words": {
+  "verdict": "amber",
+  "lit": [],
+  "issues": [],
+  "search": {}
+ },
+ "bl_tenancy_form7": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "tenancy",
+    "status": "pending"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "bl_survey_mismatch": {
+  "verdict": "red",
+  "lit": [],
+  "issues": [
+   "mismatch"
+  ],
+  "search": {}
+ }
+}

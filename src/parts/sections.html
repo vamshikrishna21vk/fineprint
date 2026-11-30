@@ -1,0 +1,196 @@
+<!-- ============ MAKE AN AGREEMENT ============ -->
+<section class="view" id="view-make" role="tabpanel" aria-labelledby="tab-make" hidden>
+  <div class="page-head">
+    <h1>Make a fair rental agreement</h1>
+    <p>Fill in the details and get a balanced 11-month agreement that protects both the owner and the tenant. Copy it, print it on stamp paper or e-stamp it, and sign.</p>
+  </div>
+  <div class="make">
+    <form class="card form" id="makeForm" autocomplete="off">
+      <fieldset><legend>People and place</legend>
+        <div class="grid2">
+          <div class="field"><label for="m-owner">Owner's full name</label><input id="m-owner" value="Mr. Arvind Rao"></div>
+          <div class="field"><label for="m-tenant">Tenant's full name</label><input id="m-tenant" value="Ms. Priya Nair"></div>
+          <div class="field span2"><label for="m-address">Property address</label><input id="m-address" value="Flat 302, Green Park Apartments, HSR Layout, Bengaluru 560102"></div>
+          <div class="field"><label for="m-city">City (for courts)</label><input id="m-city" value="Bengaluru"></div>
+          <div class="field"><label for="m-start">Start date</label><input id="m-start" type="date"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>Money</legend>
+        <div class="grid2">
+          <div class="field"><label for="m-rent">Monthly rent (₹)</label><input id="m-rent" type="number" min="0" step="500" value="25000"></div>
+          <div class="field"><label for="m-due">Rent due by (day of month)</label><input id="m-due" type="number" min="1" max="28" value="5"></div>
+          <div class="field"><label for="m-dep">Security deposit (months of rent)</label><input id="m-dep" type="number" min="0" max="12" step="0.5" value="2"></div>
+          <div class="field"><label for="m-refund">Deposit refunded within (days)</label><input id="m-refund" type="number" min="1" max="60" value="15"></div>
+          <div class="field"><label for="m-maint">Society maintenance paid by</label><select id="m-maint"><option value="owner">Owner</option><option value="tenant">Tenant</option></select></div>
+          <div class="field"><label for="m-hike">Rent increase on renewal (max %)</label><input id="m-hike" type="number" min="0" max="15" value="5"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>Rules</legend>
+        <div class="grid2">
+          <div class="field"><label for="m-lock">Lock-in (months, both sides)</label><input id="m-lock" type="number" min="0" max="11" value="3"></div>
+          <div class="field"><label for="m-notice">Notice period (months, either side)</label><input id="m-notice" type="number" min="1" max="3" value="1"></div>
+          <div class="field"><label for="m-repair">Tenant pays repairs up to (₹)</label><input id="m-repair" type="number" min="0" step="500" value="1000"></div>
+          <div class="field"><label for="m-furn">Furnishing</label><select id="m-furn"><option value="unfurnished">Unfurnished</option><option value="semi" selected>Semi-furnished</option><option value="full">Fully furnished</option></select></div>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="m-pets"> Pets allowed</label>
+          <label><input type="checkbox" id="m-sublet"> Subletting allowed with consent</label>
+          <label><input type="checkbox" id="m-police" checked> Include police verification clause</label>
+        </div>
+      </fieldset>
+    </form>
+    <div class="card preview">
+      <div class="preview-bar">
+        <span id="makeScore" class="pill low">Fair</span>
+        <div class="bar-btns">
+          <button class="btn ghost" type="button" id="makeCheck">Check it in detail</button>
+          <button class="btn ghost" type="button" id="makePrint">Print</button>
+          <button class="btn" type="button" id="makeCopy">Copy agreement</button>
+        </div>
+      </div>
+      <div class="doc" id="makeDoc" aria-live="polite"></div>
+      <p class="note" id="makeNote"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section class="view" id="view-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+  <div class="page-head">
+    <h1>Registering an agreement</h1>
+    <p>What you have to do, in order, for a rental agreement and for buying a property. Pick your state to see its official portal.</p>
+  </div>
+  <div class="two-col">
+    <div class="card panel">
+      <h2>Rental agreement: step by step</h2>
+      <ol class="steps">
+        <li><b>Decide the term.</b> Under Section 17 of the Registration Act, 1908, a lease for more than one year (or from year to year) must be registered. That is why most agreements are for 11 months. Some states, such as Maharashtra and Tamil Nadu, require registration whatever the term.</li>
+        <li><b>Pay stamp duty.</b> Buy e-stamp paper or non-judicial stamp paper of the right value for your state. Stamp duty depends on rent, deposit and term; use your state portal's calculator.</li>
+        <li><b>Print and sign.</b> Print the agreement on the stamp paper. The owner, the tenant and two witnesses sign every page.</li>
+        <li><b>Register it.</b> For registered agreements, book a slot at the Sub-Registrar office or use online e-registration where your state offers it (Maharashtra has online leave-and-licence registration with Aadhaar).</li>
+        <li><b>Police verification.</b> Most cities expect the owner to submit tenant details to the local police, online or at the station, with ID copies, photos and the agreement.</li>
+        <li><b>Keep copies.</b> Both sides keep a signed copy, plus ID copies, the deposit receipt and an inventory of furniture and fittings.</li>
+      </ol>
+    </div>
+    <div class="card panel">
+      <h2>Buying a property: step by step</h2>
+      <ol class="steps">
+        <li><b>Verify the property.</b> Check the project on your state RERA portal, the title documents, the encumbrance certificate and the approvals (see Checklists).</li>
+        <li><b>Agreement for sale.</b> Signed when you pay the advance; for flats under construction it must follow the RERA model terms.</li>
+        <li><b>Pay stamp duty and registration fee.</b> Calculated on the higher of the agreed price and the government value (circle rate, ready reckoner, guidance value). Most states pay online.</li>
+        <li><b>Register the sale deed</b> at the Sub-Registrar office with buyer, seller and two witnesses, with Aadhaar and PAN.</li>
+        <li><b>Mutation and khata.</b> Apply to the local body to move property tax and records to your name.</li>
+      </ol>
+      <p class="note">Use the stamp duty calculator in Calculators to estimate the cost.</p>
+    </div>
+  </div>
+  <div class="card panel">
+    <h2>Find your state's official portals</h2>
+    <div class="field" style="max-width:320px"><label for="regState">State</label><select id="regState"></select></div>
+    <div id="regInfo" class="reginfo"></div>
+  </div>
+</section>
+
+<!-- ============ CALCULATORS ============ -->
+<section class="view" id="view-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+  <div class="page-head">
+    <h1>Calculators</h1>
+    <p>Quick numbers for renting, borrowing and buying. Results update as you type.</p>
+  </div>
+  <div class="tools">
+    <article class="card tool" id="t-stamp">
+      <h2>Stamp duty on buying a property</h2>
+      <div class="grid2">
+        <div class="field"><label for="sd-state">State</label><select id="sd-state"></select></div>
+        <div class="field"><label for="sd-buyer">Buyer</label><select id="sd-buyer"><option value="m">Man</option><option value="f">Woman</option><option value="j">Joint (man and woman)</option></select></div>
+        <div class="field"><label for="sd-price">Agreed price (₹)</label><input id="sd-price" type="number" min="0" step="100000" value="8000000"></div>
+        <div class="field"><label for="sd-circle">Government value / circle rate (₹, optional)</label><input id="sd-circle" type="number" min="0" step="100000" placeholder="if known"></div>
+        <div class="field"><label for="sd-rate">Stamp duty rate (%)</label><input id="sd-rate" type="number" min="0" max="15" step="0.1"></div>
+        <div class="field"><label for="sd-reg">Registration fee (%)</label><input id="sd-reg" type="number" min="0" max="5" step="0.1"></div>
+      </div>
+      <div class="result" id="sd-out"></div>
+    </article>
+
+    <article class="card tool" id="t-emi">
+      <h2>Home loan EMI</h2>
+      <div class="grid2">
+        <div class="field"><label for="emi-p">Loan amount (₹)</label><input id="emi-p" type="number" min="0" step="100000" value="5000000"></div>
+        <div class="field"><label for="emi-r">Interest rate (% a year)</label><input id="emi-r" type="number" min="0" max="30" step="0.05" value="8.5"></div>
+        <div class="field"><label for="emi-y">Tenure (years)</label><input id="emi-y" type="number" min="1" max="30" value="20"></div>
+      </div>
+      <div class="result" id="emi-out"></div>
+    </article>
+
+    <article class="card tool" id="t-apr">
+      <h2>True cost of a personal or app loan</h2>
+      <p class="note">Lenders often quote "2% a month" or a flat rate. This finds the real yearly rate (APR) from what you actually receive and repay.</p>
+      <div class="grid2">
+        <div class="field"><label for="apr-p">Loan amount (₹)</label><input id="apr-p" type="number" min="0" step="1000" value="100000"></div>
+        <div class="field"><label for="apr-fee">Processing fee (%)</label><input id="apr-fee" type="number" min="0" max="20" step="0.5" value="3"></div>
+        <div class="field"><label for="apr-emi">EMI (₹)</label><input id="apr-emi" type="number" min="0" step="100" value="9500"></div>
+        <div class="field"><label for="apr-n">Number of EMIs</label><input id="apr-n" type="number" min="1" max="360" value="12"></div>
+      </div>
+      <div class="result" id="apr-out"></div>
+    </article>
+
+    <article class="card tool" id="t-dep">
+      <h2>Is the deposit fair?</h2>
+      <div class="grid2">
+        <div class="field"><label for="dep-rent">Monthly rent (₹)</label><input id="dep-rent" type="number" min="0" step="500" value="30000"></div>
+        <div class="field"><label for="dep-amt">Deposit asked (₹)</label><input id="dep-amt" type="number" min="0" step="5000" value="300000"></div>
+      </div>
+      <div class="result" id="dep-out"></div>
+    </article>
+
+    <article class="card tool wide" id="t-receipt">
+      <h2>Rent receipts for HRA</h2>
+      <p class="note">Employers ask for monthly rent receipts to give you the HRA tax exemption. The owner's PAN is needed if the yearly rent is above ₹1 lakh; a ₹1 revenue stamp is needed on cash receipts above ₹5,000.</p>
+      <div class="grid4">
+        <div class="field"><label for="rr-tenant">Tenant name</label><input id="rr-tenant" value="Priya Nair"></div>
+        <div class="field"><label for="rr-owner">Owner name</label><input id="rr-owner" value="Arvind Rao"></div>
+        <div class="field"><label for="rr-pan">Owner PAN</label><input id="rr-pan" value="" placeholder="ABCDE1234F" maxlength="10"></div>
+        <div class="field"><label for="rr-rent">Monthly rent (₹)</label><input id="rr-rent" type="number" min="0" step="500" value="25000"></div>
+        <div class="field span2"><label for="rr-addr">Rented property address</label><input id="rr-addr" value="Flat 302, Green Park Apartments, HSR Layout, Bengaluru 560102"></div>
+        <div class="field"><label for="rr-from">From month</label><input id="rr-from" type="month"></div>
+        <div class="field"><label for="rr-to">To month</label><input id="rr-to" type="month"></div>
+        <div class="field"><label for="rr-mode">Paid by</label><select id="rr-mode"><option>Bank transfer</option><option>UPI</option><option>Cheque</option><option>Cash</option></select></div>
+      </div>
+      <div class="rr-warn" id="rr-warn"></div>
+      <div class="bar-btns" style="margin:10px 0"><button class="btn ghost" type="button" id="rr-print">Print receipts</button><button class="btn" type="button" id="rr-copy">Copy receipts</button></div>
+      <div class="receipts" id="rr-out"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CHECKLISTS ============ -->
+<section class="view" id="view-buy" role="tabpanel" aria-labelledby="tab-buy" hidden>
+  <div class="page-head">
+    <h1>Checklists</h1>
+    <p>Tick items off as you go. Your ticks stay on this device.</p>
+  </div>
+  <div class="seg" role="group" aria-label="Choose a checklist" id="clPick" style="margin-bottom:14px"></div>
+  <div class="card panel" id="clBody"></div>
+</section>
+
+<!-- ============ HELP ============ -->
+<section class="view" id="view-help" role="tabpanel" aria-labelledby="tab-help" hidden>
+  <div class="page-head">
+    <h1>Help &amp; terms</h1>
+    <p>Where to complain when something goes wrong, the words you will see in agreements, and common questions.</p>
+  </div>
+  <div class="card panel">
+    <h2>Where to get help</h2>
+    <div class="helpgrid" id="helpGrid"></div>
+  </div>
+  <div class="two-col">
+    <div class="card panel">
+      <h2>Words you will see</h2>
+      <div class="field" style="margin-bottom:10px"><label for="gSearch">Search a term</label><input id="gSearch" placeholder="e.g. encumbrance, lock-in, khata"></div>
+      <dl class="gloss" id="gloss"></dl>
+    </div>
+    <div class="card panel">
+      <h2>Common questions</h2>
+      <div class="faq" id="faq"></div>
+    </div>
+  </div>
+</section>

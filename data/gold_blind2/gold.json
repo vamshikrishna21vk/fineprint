@@ -1,0 +1,5 @@
+{
+ "c1_pune_rental.txt": {"type":"rental","state":"MH","parties":[["dattatray ganesh kulkarni","them"],["neha sharma","you"]],"term":11,"start":"2026-07-01","rent":21000,"deposit":63000,"flag":["4","7"],"ok":["1","2","3","5","6","8"]},
+ "c2_app_terms.txt": {"type":"app","state":"KA","parties":[["paykaro digital private limited","them"]],"flag":["3","4","5","6"],"ok":["1","2","7","8"]},
+ "c3_internship_offer.txt": {"type":"job","state":"UP","parties":[["brightleaf analytics","them"],["ritika verma","you"]],"salary":720000,"flag":["5","6"],"ok":["1","2","3","4","7","8"]}
+}

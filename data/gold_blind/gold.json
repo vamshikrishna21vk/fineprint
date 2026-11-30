@@ -1,0 +1,5 @@
+{
+ "b1_chennai_rental.txt": {"type":"rental","state":"TN","parties":[["ramasamy","them"],["meera krishnan","you"]],"term":11,"start":"2026-09-01","rent":18000,"deposit":90000,"flag":["4","8"],"ok":["1","2","3","5","7"]},
+ "b2_gold_loan.txt": {"type":"loan","state":"KA","parties":[["sri lakshmi gold finance private limited","them"],["mahantesh patil","you"]],"loan":80000,"flag":["4","5"],"ok":["1","3","6","7"]},
+ "b3_pg_agreement.txt": {"type":"rental","state":"KA","parties":[["sai comforts","them"],["shreya joshi","you"]],"term":6,"start":"2026-10-01","rent":14500,"deposit":15000,"flag":["4","5","7"],"ok":["1","2","3","8"]}
+}

@@ -1,0 +1,499 @@
+# FinePrint labelled clause dataset
+# format: category|risk|clause text
+# categories: payment, deposit, termination, penalty, changes, liability, privacy, dispute, maintenance, restrictions, ownership, general
+# risk: high (unfair / one-sided / costly), medium (watch out), low (standard or protective)
+
+payment|low|The Licensee shall pay a monthly license fee of Rs. 22,000 on or before the 5th day of each calendar month by bank transfer.
+payment|low|The monthly rent of Rs. 18,500 is payable in advance on or before the 7th of every month to the account of the Owner.
+payment|low|The Borrower shall repay the loan in 24 equated monthly instalments of Rs. 9,412 each, starting from 5 June 2026.
+payment|low|The subscription fee is Rs. 199 per month, billed on the same date each month, and the price will be shown to you before you pay.
+payment|low|Your gross salary will be Rs. 7,20,000 per annum, paid monthly on the last working day of each month after statutory deductions.
+payment|medium|Interest shall be charged at 24% per annum on the reducing balance and is payable along with each monthly instalment.
+payment|high|The Tenant shall pay the rent in cash only and the Landlord is not obliged to issue a receipt unless specifically requested in writing.
+payment|medium|All payments made by the Customer shall be appropriated first towards charges, then towards interest, and lastly towards the principal amount.
+payment|high|The Borrower authorises the Lender to debit any account of the Borrower, at any time and as many times as required, for recovery of any amount the Lender claims to be due.
+payment|high|A processing fee of 8% of the loan amount plus GST shall be deducted upfront from the disbursal and is non-refundable under any circumstances, including cancellation of the loan.
+payment|high|The interest rate is 3.5% per month, calculated on the original loan amount for the entire tenure regardless of repayments made.
+payment|medium|The monthly maintenance charges of the society shall be paid by the Tenant in addition to the rent, as and when demanded by the Owner.
+payment|low|Electricity and water charges shall be paid by the Tenant as per actual meter readings and bills issued by the respective authorities.
+payment|medium|The Employee's variable pay of up to 20% is payable at the sole discretion of management based on company and individual performance.
+payment|high|The Company may withhold salary for any month in which the Employee has not completed all handover documentation to the satisfaction of the Company.
+payment|low|The Borrower may make part-prepayments of any amount without charge, and the instalment amount will be recalculated accordingly.
+payment|high|Subscription fees once paid are non-refundable, and you will be charged for the full annual term even if you cancel after the first month.
+
+deposit|low|The Tenant has paid an interest-free refundable security deposit of Rs. 50,000, which shall be refunded within 30 days of vacating, after deducting only unpaid dues and the cost of damage beyond normal wear and tear.
+deposit|low|The security deposit of two months' rent shall be returned in full at the time of handing over vacant possession of the premises.
+deposit|medium|The Licensee shall pay a security deposit equal to six months' license fee, which shall be refunded without interest at the end of the license period.
+deposit|high|The Owner may deduct any amount he deems fit from the security deposit for repairs, painting, cleaning or any other purpose without providing bills or explanation.
+deposit|high|In case the Tenant vacates before completion of 11 months, the entire security deposit shall stand forfeited.
+deposit|high|A sum equal to one month's rent shall be deducted from the security deposit towards painting charges at the time of vacating, irrespective of the condition of the premises.
+deposit|high|The refund of the security deposit shall be made only after the new tenant has occupied the premises.
+deposit|high|The security deposit of ten months' rent shall be refunded at a time convenient to the Owner after the Tenant vacates.
+deposit|low|The Landlord shall provide an itemised list of deductions, with bills, before making any deduction from the security deposit.
+deposit|medium|No interest shall be payable on the security deposit, and the deposit cannot be adjusted against rent for the last month.
+deposit|low|Any amount kept as a caution deposit by the Company shall be refunded within 15 days of the end of the agreement.
+deposit|medium|The cash margin of 10% placed with the Lender shall be released only after closure of all loans and facilities of the Borrower and its group companies.
+deposit|high|If the Tenant fails to hand over all keys on the last day, the Owner may retain the whole deposit as compensation.
+deposit|medium|The deposit will be refunded after deducting brokerage, cleaning charges and pending utility bills.
+deposit|low|The security deposit shall be returned by bank transfer within 7 days of the handover of the premises and the joint inspection.
+
+termination|low|Either party may terminate this agreement by giving one month's prior written notice to the other party.
+termination|low|The Employee may resign by giving 30 days' written notice, or by paying salary in lieu of the notice period.
+termination|medium|This agreement has a lock-in period of 6 months, during which neither party may terminate except for breach.
+termination|high|The Owner may terminate this agreement at any time without assigning any reason, and the Tenant shall vacate the premises within 7 days.
+termination|high|The Company may suspend or terminate your account at any time, for any reason or no reason, without notice and without liability to you.
+termination|high|The Employee shall serve a notice period of 90 days, whereas the Company may terminate the employment with immediate effect without notice or compensation.
+termination|medium|The Lender may recall the entire loan amount on demand if, in its opinion, the financial condition of the Borrower has deteriorated.
+termination|high|The Tenant cannot terminate this agreement before the expiry of 11 months, and if he does so, he shall pay the rent for the remaining period of the agreement.
+termination|low|Either party may end the agreement with 60 days' notice, and any advance paid for the period after termination will be refunded.
+termination|medium|The Borrower may foreclose the loan only after 12 instalments have been paid, subject to a foreclosure charge of 4% of the outstanding principal.
+termination|high|Foreclosure of the loan is not permitted during the first two years, and thereafter a charge of 6% of the outstanding amount shall apply.
+termination|low|You may cancel your subscription at any time from the account settings, and you will retain access until the end of the current billing cycle.
+termination|medium|During probation, either party may terminate the employment with 7 days' notice.
+termination|high|If the Employee leaves within 24 months of joining, he shall pay the Company a sum of Rs. 2,00,000 as liquidated damages towards training costs.
+termination|medium|On termination, the Licensee shall vacate the premises and hand over possession in the same condition as at the beginning, subject to normal wear and tear.
+termination|high|The Landlord may lock the premises and remove the Tenant's belongings if rent remains unpaid for more than 10 days.
+termination|low|Either party may terminate this agreement immediately if the other party commits a material breach and fails to remedy it within 15 days of written notice.
+
+penalty|low|A late fee of Rs. 100 shall be payable if the rent is paid after the 10th of the month.
+penalty|medium|Delayed instalments shall attract penal interest at 2% per month on the overdue amount for the period of delay.
+penalty|high|Any delay in payment shall attract a penalty of Rs. 500 per day, and the penalty shall be compounded monthly.
+penalty|high|Penal charges of 36% per annum shall be levied on the entire outstanding loan amount, and not only on the overdue instalment, in case of any default.
+penalty|medium|A bounce charge of Rs. 590 shall be levied for each dishonoured cheque or failed auto-debit.
+penalty|high|In case of default, the Borrower shall bear all collection, legal and recovery agency costs as determined by the Lender, without any upper limit.
+penalty|low|Late payment charges, if any, shall not exceed 1% per month of the overdue amount and shall be shown separately in the statement.
+penalty|medium|If the rent is not paid by the due date, interest at 18% per annum shall be charged until the date of payment.
+penalty|high|If the Tenant overstays beyond the expiry of the agreement, he shall pay damages at three times the monthly rent for every month or part thereof.
+penalty|medium|A cancellation fee of 25% of the order value shall be charged if the order is cancelled after dispatch.
+penalty|high|Failure to give the full notice period shall result in recovery of three months' gross salary and forfeiture of all pending dues including earned leave encashment.
+penalty|medium|Each missed EMI will be reported to credit bureaus and may affect the Borrower's credit score.
+penalty|low|No penalty shall be charged for delays caused by bank holidays or technical failures beyond the control of the Tenant.
+penalty|high|The Customer agrees that any penalty levied by the Company is a genuine pre-estimate of loss and shall not be disputed in any forum.
+penalty|medium|A charge of Rs. 1,000 shall be payable for issuing a duplicate key or access card.
+
+changes|low|Any change to this agreement shall be valid only if made in writing and signed by both parties.
+changes|low|The rent shall increase by 5% upon renewal of this agreement after 11 months, by mutual consent of both parties.
+changes|high|The Owner may increase the rent at any time during the term of this agreement at his sole discretion by informing the Tenant.
+changes|high|We may modify these Terms at any time without notice, and your continued use of the Service means you accept the modified Terms.
+changes|medium|We may update these Terms from time to time and will notify you by email at least 30 days before material changes take effect.
+changes|high|The Lender reserves the right to revise the rate of interest, fees and charges at any time with retrospective effect.
+changes|high|Your subscription will automatically renew at the then-current price, which may be higher than the price you originally paid, unless cancelled at least 7 days before renewal.
+changes|medium|This agreement shall be automatically renewed for a further period of 11 months on the same terms unless either party gives notice of non-renewal.
+changes|medium|The Company may transfer the Employee to any of its offices, branches or group companies in India or abroad.
+changes|low|Any increase in the interest rate will apply only to future instalments and will be communicated at least 30 days in advance.
+changes|high|The Company may change the Employee's designation, role, location and compensation structure at any time at its sole discretion.
+changes|medium|Prices displayed on the platform are subject to change without notice until the order is confirmed.
+changes|medium|The rent shall be escalated by 10% every 11 months.
+changes|low|Any revision of fees will not apply to the subscription period you have already paid for.
+changes|high|The Licensor may relocate the Licensee to any other premises of the Licensor at any time, and the Licensee shall not object.
+
+liability|low|Each party shall be liable for losses caused by its own negligence or wilful misconduct.
+liability|low|The Landlord shall be responsible for any damage caused to the Tenant's belongings due to structural defects or leakage in the building.
+liability|high|The Tenant shall indemnify the Owner against all claims, losses and damages of any nature whatsoever, whether or not caused by the Tenant.
+liability|high|In no event shall the Company be liable for any loss or damage, including loss of data, money or profits, arising out of your use of the Service.
+liability|high|Our total liability to you for any claim shall not exceed Rs. 100 or the amount you paid us in the last month, whichever is lower.
+liability|medium|The Company shall not be liable for delays or failures caused by events beyond its reasonable control, such as natural disasters or government action.
+liability|high|The Employee shall be personally liable for any loss suffered by the Company due to any error or omission in his work, and such loss may be recovered from his salary.
+liability|medium|The Borrower shall indemnify the Lender for any losses arising from incorrect information provided by the Borrower in the application.
+liability|high|The Owner is not responsible for any theft, fire, accident or injury in the premises, even if caused by the negligence of the Owner or his agents.
+liability|medium|The Service is provided on an as-is and as-available basis without warranties of any kind.
+liability|low|Nothing in these Terms limits liability for death or personal injury caused by negligence, or for fraud.
+liability|medium|The Licensee shall be responsible for the safety of his own belongings kept in the premises.
+liability|high|The Borrower's guarantor shall be jointly and severally liable for all amounts claimed by the Lender, without any limit and without prior notice of default.
+liability|low|The Company shall maintain adequate insurance and shall compensate the Customer for goods damaged in transit.
+liability|high|You waive all claims against the Company and its affiliates, including claims you are not aware of at the time of agreeing to these Terms.
+
+privacy|low|We collect only the information needed to provide the Service and do not sell your personal data to anyone.
+privacy|low|You can download or delete your personal data at any time from the privacy settings in the app.
+privacy|high|We may share your personal information, including your contacts, location and browsing activity, with our partners, advertisers and other third parties.
+privacy|high|By installing the app you permit the Lender to access your contact list, photo gallery and call logs for the purpose of verification and recovery.
+privacy|high|We may sell or transfer your personal data to any third party in connection with a business deal, without seeking further consent.
+privacy|medium|We use cookies and similar technologies to personalise content and show you relevant advertisements.
+privacy|medium|We collect your precise location when the app is in use to show you nearby offers.
+privacy|high|The app collects your location continuously in the background, even when the app is closed, and retains it indefinitely.
+privacy|medium|Your information may be shared with credit bureaus, regulators and law enforcement agencies as required by law.
+privacy|low|We will ask for your explicit consent before using your data for marketing, and you can withdraw consent at any time.
+privacy|medium|Your data may be stored and processed on servers located outside India.
+privacy|high|The Lender may contact your family members, friends and employer regarding any default on the loan.
+privacy|low|Your data is encrypted in transit and at rest, and access is limited to employees who need it to provide the Service.
+privacy|medium|We keep your account information for as long as your account is active and for five years thereafter.
+privacy|high|The Company may monitor the Employee's personal devices, personal email and social media accounts at any time.
+
+dispute|low|This agreement shall be governed by the laws of India, and the courts at the place where the property is situated shall have jurisdiction.
+dispute|low|Any complaint may be raised with our grievance officer, who will respond within 15 days, and you may also approach the consumer forum.
+dispute|high|All disputes shall be resolved by a sole arbitrator appointed by the Lender, and the seat of arbitration shall be Mumbai, regardless of where the Borrower resides.
+dispute|high|You agree to resolve disputes only through individual binding arbitration and waive your right to participate in any class action or to approach any court.
+dispute|medium|Any dispute shall be referred to arbitration under the Arbitration and Conciliation Act, 1996, by an arbitrator mutually appointed by both parties.
+dispute|high|The decision of the Company on any matter relating to this agreement shall be final and binding on the Employee and cannot be challenged.
+dispute|medium|The courts at New Delhi shall have exclusive jurisdiction over all matters arising from these Terms.
+dispute|high|Any claim against the Company must be filed within 30 days of the event giving rise to it, failing which the claim shall be permanently barred.
+dispute|low|The parties shall first try to resolve any dispute through good-faith discussion for 30 days before starting any legal proceedings.
+dispute|medium|These Terms are governed by the laws of Singapore.
+dispute|high|The Tenant shall not approach any rent controller, court or authority against the Owner in respect of this agreement.
+dispute|low|Nothing in this agreement shall affect your statutory rights as a consumer.
+dispute|medium|The costs of arbitration shall be shared equally by both parties.
+dispute|high|The Customer agrees that the Company's records shall be conclusive proof of the amount due and waives the right to question them.
+
+maintenance|low|The Owner shall carry out all major and structural repairs, including plumbing, wiring and seepage, at his own cost.
+maintenance|low|Minor day-to-day repairs such as replacing bulbs and tap washers shall be done by the Tenant at his own cost.
+maintenance|high|All repairs to the premises, including structural repairs, roof leakage and replacement of fittings, shall be carried out by the Tenant at his own cost.
+maintenance|high|The Tenant shall repaint the entire flat at his own cost before vacating, regardless of the duration of stay.
+maintenance|medium|The Tenant shall keep the premises in good condition and shall be responsible for any damage caused by him, his family or guests.
+maintenance|medium|The Licensee shall get the air conditioners serviced every six months at his own cost.
+maintenance|high|The Tenant shall bear the cost of replacing any appliance that stops working during the tenancy, whatever the cause or age of the appliance.
+maintenance|low|The Landlord shall complete any repair reported in writing within 7 days, failing which the Tenant may get it done and deduct the cost from the rent.
+maintenance|medium|The Tenant shall pay for pest control twice a year.
+maintenance|low|The furniture and appliances listed in the annexure are provided in working condition and will be repaired by the Owner if they fail due to normal use.
+maintenance|high|The Owner shall have no obligation to repair anything in the premises during the term of this agreement.
+maintenance|medium|The Tenant shall not make any alteration to the premises, but any improvement made with consent shall become the property of the Owner without compensation.
+maintenance|low|The Company shall provide the Employee with a laptop and will bear the cost of its repair and maintenance.
+maintenance|high|The Owner or his agents may enter the premises at any time, without prior notice, for inspection or repairs.
+maintenance|low|The Owner may inspect the premises once a month at a reasonable time after giving 24 hours' notice to the Tenant.
+
+restrictions|low|The premises shall be used only for residential purposes by the Tenant and his family.
+restrictions|medium|The Tenant shall not sublet, assign or part with the possession of the premises without the written consent of the Owner.
+restrictions|high|The Tenant shall not have any overnight guests, including family members, without the prior written permission of the Owner.
+restrictions|medium|Pets are not allowed in the premises.
+restrictions|high|For two years after leaving the Company, the Employee shall not work for any company in the same industry anywhere in India.
+restrictions|medium|The Employee shall not take up any other employment, business or paid assignment during the term of employment.
+restrictions|high|The Tenant shall not cook non-vegetarian food, play music or receive visitors of the opposite sex in the premises.
+restrictions|low|You may use the Service for personal, non-commercial purposes in accordance with these Terms.
+restrictions|medium|You shall not use the Service to post content that is unlawful, harmful or infringes the rights of others.
+restrictions|high|The Employee shall not post anything on social media about any subject without the approval of the Company, even in a personal capacity.
+restrictions|medium|For 12 months after leaving, the Employee shall not solicit any client or employee of the Company.
+restrictions|low|The Borrower shall use the loan only for the purpose stated in the application.
+restrictions|high|The Borrower shall not take any other loan or credit card from any other lender during the tenure of this loan.
+restrictions|medium|Vehicles shall be parked only in the slot allotted to the flat.
+restrictions|high|The Licensee shall vacate the room and allow the Licensor to use it whenever the Licensor's relatives visit.
+
+ownership|low|You own the content you upload, and you give us a limited licence to display it only for the purpose of operating the Service.
+ownership|low|Work created by the Employee in the course of employment and using Company resources shall belong to the Company.
+ownership|high|You grant us a perpetual, irrevocable, worldwide, royalty-free licence to use, modify, sell and distribute any content you upload, including for advertising.
+ownership|high|All inventions, ideas and works created by the Employee during employment, including those made outside working hours and unrelated to the business, shall belong to the Company.
+ownership|medium|The Employee shall keep all confidential information of the Company secret during and after employment.
+ownership|high|The Employee shall not disclose his salary to anyone, including family members, failing which he may be terminated immediately.
+ownership|medium|Any feedback or suggestions you give us may be used by us without any obligation to you.
+ownership|low|Confidential information does not include information that is publicly available or that you received lawfully from another source.
+ownership|high|We may use your name, photo and likeness in promotions and advertisements without any payment or further permission.
+ownership|medium|The Employee assigns to the Company all rights in software developed by him during employment.
+ownership|low|We will not use your uploaded photos to train any model or for advertising without your separate opt-in consent.
+ownership|high|Your original documents, including educational certificates, shall be retained by the Company until you complete the bond period.
+ownership|medium|The Borrower's documents submitted with the application shall remain with the Lender and will not be returned.
+ownership|low|The Company will return all original documents of the Employee within 7 days of verification.
+
+general|low|This agreement constitutes the entire agreement between the parties and supersedes all prior discussions.
+general|low|In this agreement, the Licensor and the Licensee shall include their respective heirs, legal representatives and permitted assigns.
+general|low|The headings in this agreement are for convenience only and shall not affect its interpretation.
+general|low|If any provision of this agreement is held invalid, the remaining provisions shall continue in full force and effect.
+general|low|All notices under this agreement shall be sent in writing to the addresses mentioned above or by email.
+general|low|This agreement is executed in two copies, one to be kept by each party.
+general|low|The stamp duty and registration charges for this agreement shall be shared equally by the Owner and the Tenant.
+general|medium|The stamp duty, registration charges and lawyer's fees for this agreement shall be borne entirely by the Tenant.
+general|low|Words importing the singular shall include the plural and vice versa.
+general|low|This offer is subject to satisfactory verification of your documents and references.
+general|medium|The Company may assign this agreement to any of its group companies without the consent of the Customer.
+general|low|The Borrower confirms that he has read and understood the terms of this agreement in a language known to him.
+general|high|The Tenant confirms that he has not been given a copy of this agreement and waives his right to receive one.
+general|low|Any delay by either party in exercising a right under this agreement shall not be treated as a waiver of that right.
+general|medium|The English version of these Terms shall prevail over any translation.
+
+# ---- batch 2 ----
+payment|low|The rent for each month shall be paid through UPI or bank transfer, and the Owner shall acknowledge each payment by message.
+payment|low|The total cost of the course is Rs. 85,000, payable in three instalments as listed in the fee schedule.
+payment|low|The Customer shall pay the invoice amount within 30 days of receiving the invoice.
+payment|low|The EMI amount, interest rate and number of instalments are set out in the Key Fact Statement given to the Borrower.
+payment|low|Reimbursement of travel expenses will be made within 15 days of submitting bills with the claim form.
+payment|medium|Rent shall be paid three months in advance at the start of every quarter.
+payment|medium|The salary shall be paid by the 10th of the following month, and the joining bonus shall be paid only after completion of one year.
+payment|medium|The membership fee is charged upfront for 12 months and cannot be paid monthly.
+payment|medium|Convenience fees and taxes shall be added to the ticket price at the time of payment.
+payment|high|The Borrower shall pay any other fees and charges levied by the Lender from time to time, even if not mentioned in this agreement.
+payment|high|The Licensee shall pay the license fee for the full term of 11 months even if he leaves the premises earlier for any reason.
+payment|high|All payments made are adjusted at the discretion of the Company, and the Customer shall not ask for any statement of account.
+payment|medium|Interest on the loan is calculated on a daily basis and charged to the account at the end of each month.
+
+deposit|low|The caution money paid by the student shall be refunded in full within 30 days of leaving the hostel after checking for damage.
+deposit|low|The advance amount shall be adjusted against the rent of the last two months of the tenancy.
+deposit|low|Any deduction from the deposit shall be limited to unpaid rent, unpaid bills and repair of damage caused by the Tenant, with photos and receipts shared.
+deposit|medium|The advance of three months' rent shall be refunded after the Owner inspects the flat and confirms there is no damage.
+deposit|medium|The refundable deposit for the gas connection and appliances shall be returned only on surrender of the original receipt.
+deposit|medium|The security deposit shall be refunded within 60 days after vacating, after adjusting all pending dues.
+deposit|high|The advance paid by the Tenant shall not be refunded if the agreement is not renewed for any reason.
+deposit|high|The Owner shall refund the deposit only after deducting charges for re-painting, deep cleaning, pest control and replacement of all curtains and bulbs.
+deposit|high|The hostel caution deposit is not refundable if the student leaves before completing the course.
+deposit|high|The booking amount paid for the flat shall be forfeited in full if the buyer cancels for any reason whatsoever.
+deposit|medium|The deposit amount shall be kept by the Owner and returned along with the last month's statement of dues.
+
+termination|low|You may close your account at any time by writing to customer support, and any balance will be returned to your bank account.
+termination|low|The Tenant may vacate the premises by giving 30 days' notice, and the rent will be charged only up to the date of handover.
+termination|low|Either party may end the agreement after the first three months by giving one month's notice in writing.
+termination|low|The Borrower may cancel the loan within the cooling-off period of 3 days by repaying the principal and proportionate interest, without any penalty.
+termination|medium|The Company may terminate your employment for misconduct after a fair enquiry.
+termination|medium|The tenancy shall come to an end on the expiry of 11 months unless renewed by a fresh agreement.
+termination|medium|The gym membership cannot be cancelled during the first 6 months, but it may be transferred to another person for a fee.
+termination|medium|The Licensee must give three months' notice to vacate, while the Licensor must give one month's notice.
+termination|high|The Licensor may ask the Licensee to vacate immediately if any neighbour complains about him.
+termination|high|The membership cannot be cancelled or refunded for any reason, including relocation or medical grounds.
+termination|high|The Company may relieve the Employee only after the Employee finds and trains a replacement acceptable to the Company.
+termination|high|The Employee's resignation shall not be accepted until he pays all amounts demanded by the Company.
+
+penalty|low|A late payment charge of 2% of the overdue instalment shall apply, and no other penal charge shall be levied.
+penalty|low|If the cheque is dishonoured for reasons attributable to the bank, no bounce charge shall be levied on the Customer.
+penalty|low|Late fees are capped at Rs. 300 per month and are waived if paid within the 5-day grace period.
+penalty|medium|Overdue amounts shall carry interest at 24% per annum from the due date until payment.
+penalty|medium|A fine of Rs. 2,000 shall be charged for any damage to common areas caused by the Tenant or his guests.
+penalty|medium|Failure to submit timesheets on time will result in deduction of one day's pay.
+penalty|medium|If the Employee does not return the laptop, its cost as per the Company's books shall be recovered from the final settlement.
+penalty|high|Any breach of the house rules shall attract a fine decided by the Owner, payable immediately.
+penalty|high|A late fee of Rs. 1,000 per day shall be charged on any delay in returning the rented item, with no maximum.
+penalty|high|In case of a single missed EMI, all remaining instalments shall become immediately due along with penal interest of 4% per month.
+penalty|high|Any delay in payment of fees shall result in suspension of the student from classes and a penalty of 10% of the total fee for every week of delay.
+penalty|high|If the Employee joins a competitor, he shall pay a penalty of twice his annual salary.
+
+changes|low|The licence fee will remain unchanged for the full term of 11 months.
+changes|low|Any increase in rent at renewal shall not exceed 5% and shall be agreed in writing by both parties.
+changes|low|We will tell you about any important change to these Terms at least 30 days in advance, and you may close your account without charge if you do not agree.
+changes|low|Any change in your job location will be made only with your written consent.
+changes|medium|The plan benefits may be revised at renewal, and the revised benefits will be shown to you before you pay.
+changes|medium|The Company may change the working hours and shift timings based on business needs with one week's notice.
+changes|medium|Interest rates on floating-rate loans will change whenever the benchmark rate changes.
+changes|medium|The renewal of this agreement shall be at the option of the Owner.
+changes|high|The Licensor may change the house rules at any time, and the new rules shall bind the Licensee immediately.
+changes|high|The Company may unilaterally reduce the salary of the Employee during any period of business slowdown.
+changes|high|The rent shall be revised every year at a rate decided by the Owner, and the Tenant shall not object to it.
+changes|high|We may change the features, price or availability of your plan at any time and will not refund any amount for such changes.
+
+liability|low|The Owner shall insure the building against fire and earthquake at his own cost.
+liability|low|The Company shall compensate the Customer for any loss caused by unauthorised transactions reported within 3 days.
+liability|low|Each party is responsible only for direct losses caused by its own breach of this agreement.
+liability|medium|The Tenant shall be responsible for damage to the furniture listed in the inventory, other than normal wear and tear.
+liability|medium|The Company is not responsible for content posted by other users, but will remove unlawful content when notified.
+liability|medium|The Borrower shall be responsible for keeping his login details secure, and transactions made with his credentials shall be treated as his.
+liability|medium|The Employer shall not be liable for loss of personal belongings left at the workplace.
+liability|high|The hospital shall not be held responsible for any complication, injury or death, whatever the cause.
+liability|high|The Tenant shall be liable for any damage to the building, including damage caused by natural disasters or other residents.
+liability|high|The Customer shall be solely responsible for all losses arising from any fraud on the account, even if the fraud was caused by a failure of the Bank's systems.
+liability|high|The student agrees that the institute shall not be liable for any injury suffered on campus, including injuries caused by staff negligence.
+liability|high|The Employee shall compensate the Company for any loss of business, whether or not caused by his actions.
+
+privacy|low|We use your phone number only to send you order updates and do not share it with advertisers.
+privacy|low|The app asks for camera access only when you choose to scan a document, and you can turn it off at any time.
+privacy|low|You can opt out of marketing messages at any time by replying STOP.
+privacy|low|Recorded calls are used only for quality and training purposes and are deleted after 90 days.
+privacy|medium|We may share anonymised usage statistics with research partners.
+privacy|medium|We use your purchase history to recommend products to you.
+privacy|medium|The Tenant's ID proof and photograph will be shared with the local police for verification.
+privacy|medium|CCTV cameras are installed in the common areas of the building and footage is kept for 30 days.
+privacy|high|The app may record audio from your microphone to improve advertising, even when you are not using it.
+privacy|high|By using the service you consent to us reading your SMS messages and emails to assess your creditworthiness.
+privacy|high|We may disclose your Aadhaar number and bank details to our marketing partners.
+privacy|high|The Owner may install cameras inside the flat for security purposes.
+
+dispute|low|Any dispute shall be resolved by an arbitrator appointed jointly by both parties, and the arbitration shall be held in the city where the Customer lives.
+dispute|low|You may file a complaint with the Banking Ombudsman if your complaint is not resolved within 30 days.
+dispute|low|Disputes will be heard by the courts in the city where the Employee works.
+dispute|medium|All disputes shall be settled first by mediation, and if mediation fails, by arbitration in Chennai.
+dispute|medium|The Customer must raise any billing dispute within 60 days of the invoice date.
+dispute|medium|Any claim against the Company shall be limited to the amount paid for the specific order.
+dispute|high|The Employee agrees not to file any complaint with the labour department or any other authority against the Company.
+dispute|high|The student shall not approach any court or regulator regarding fees, and the decision of the management shall be final.
+dispute|high|Any dispute shall be decided by the Owner's lawyer, whose decision shall be binding on both parties.
+dispute|high|The Borrower shall bear all legal costs of both parties in any dispute, regardless of the outcome.
+dispute|medium|The arbitration shall be conducted in English only.
+
+maintenance|low|The Owner shall get the water tank cleaned and the building painted at his own cost once every two years.
+maintenance|low|Any appliance provided by the Owner that breaks down due to age shall be repaired or replaced by the Owner.
+maintenance|low|The Landlord shall fix any leakage or electrical fault within 48 hours of being informed.
+maintenance|low|Routine maintenance of the lift, water pump and common areas shall be handled by the society.
+maintenance|medium|The Tenant shall pay for repairs costing less than Rs. 2,000, and the Owner shall pay for larger repairs.
+maintenance|medium|The Tenant shall get the geyser and water purifier serviced at his own cost.
+maintenance|medium|The Licensee shall keep the garden and terrace clean.
+maintenance|medium|The Owner may visit the premises once a month with prior intimation.
+maintenance|high|The Tenant shall bear the cost of all repairs, whether minor or major, including those caused by the age of the building.
+maintenance|high|The Tenant shall replace all the fittings with new ones at his own cost at the time of vacating.
+maintenance|high|The Owner may keep a duplicate key and enter the flat whenever he wishes.
+maintenance|high|The Tenant shall pay for waterproofing of the roof and repair of cracks in the walls.
+
+restrictions|low|The Tenant may have guests stay over for short visits without needing the Owner's permission.
+restrictions|low|The Licensee may keep pets, provided they do not cause nuisance to neighbours.
+restrictions|low|The Employee may take up teaching, writing or personal projects outside working hours that do not compete with the Company.
+restrictions|low|You may share content from the app with friends for personal use.
+restrictions|medium|Guests may stay overnight for not more than 7 days in a month.
+restrictions|medium|The Tenant shall follow all rules and bye-laws of the housing society.
+restrictions|medium|The Employee shall not accept gifts above Rs. 5,000 from clients or vendors.
+restrictions|medium|You may not use the app on more than two devices at the same time.
+restrictions|high|The Tenant shall not install an air conditioner, washing machine or water purifier in the flat.
+restrictions|high|Residents must return to the hostel by 8 pm, and family members may visit only on Sundays.
+restrictions|high|The Employee shall not marry or change his residence during the bond period without informing the Company.
+restrictions|high|The Borrower shall not change his job, address or mobile number without the prior approval of the Lender.
+
+ownership|low|The Freelancer keeps ownership of his pre-existing tools and templates used in the project.
+ownership|low|Copyright in the design passes to the Client only after full payment is made.
+ownership|low|The photographer may use the photos in his portfolio only with the couple's written consent.
+ownership|low|You can download all your content and take it with you if you close your account.
+ownership|medium|The Employee shall return all Company property, documents and data on leaving.
+ownership|medium|You allow us to show your public posts to other users of the app.
+ownership|medium|The student's project work may be displayed by the institute in its exhibitions.
+ownership|medium|Recordings of the classes are the property of the institute and may not be shared.
+ownership|high|The Freelancer gives up all rights to his work, including the right to be named as the author, even before payment is received.
+ownership|high|The Employee shall not disclose to anyone the terms of this offer, including to lawyers or family members.
+ownership|high|We may use your photos and voice recordings to create advertisements and artificial intelligence models, and you waive any claim to compensation.
+ownership|high|The Company shall keep the Employee's passport in its custody during the term of employment.
+
+general|low|This agreement may be signed electronically, and electronic signatures shall be valid.
+general|low|Annexure A, listing the furniture and fittings, forms part of this agreement.
+general|low|This agreement comes into force on the date of signing by both parties.
+general|low|Each party confirms that it has the authority to enter into this agreement.
+general|low|A copy of this agreement in Hindi will be provided on request.
+general|low|Neither party shall be responsible for delay caused by events beyond its control such as floods or pandemics.
+general|medium|The agreement shall be executed on stamp paper of Rs. 100 purchased by the Tenant.
+general|medium|By clicking I Agree you confirm that you have read all the terms, including those linked on other pages.
+general|medium|The Company may transfer its rights under this agreement to any third party without informing the Borrower.
+general|medium|In case of any conflict, the Company's policies as updated on its intranet shall prevail over this letter.
+general|high|The Borrower confirms that the terms have been explained to him, although he has not been given a copy of the loan agreement.
+general|high|The Customer agrees that the blank cheques given by him may be filled in and presented by the Company at any time.
+payment|low|The Lender agrees to lend the Borrower a sum of Rs. 3,00,000, repayable in 36 monthly instalments as per the repayment schedule.
+payment|low|The loan amount of Rs. 50,000 shall be credited directly to the Borrower's bank account within 2 working days of approval.
+payment|low|The Borrower shall repay the loan in monthly instalments by auto-debit from the bank account named in the mandate.
+
+# ---- batch 3: Karnataka / Bengaluru style and India-wide wording ----
+payment|low|The Lessee shall pay a monthly rent of Rs. 32,000 on or before the 5th of every English calendar month to the Lessor's bank account.
+payment|low|The rent includes the maintenance charges payable to the apartment owners' association.
+payment|low|BESCOM electricity charges and BWSSB water charges shall be paid by the Lessee as per the actual bills.
+payment|medium|The apartment association maintenance charges, as revised from time to time, shall be paid by the Lessee in addition to the rent.
+payment|medium|The rent shall be paid in advance every month along with the maintenance charges of Rs. 3,500.
+payment|high|The Lessee shall pay the rent for the full period of eleven months even if he vacates earlier for any reason whatsoever.
+payment|high|The Lessee shall also pay any arrears of electricity, water and property tax of previous occupants as demanded by the Lessor.
+payment|low|The property tax and khata related charges of the schedule premises shall be paid by the Lessor.
+deposit|high|The Lessee has paid an interest free refundable advance of Rs. 3,00,000, being ten months' rent, which shall be returned at the time convenient to the Lessor.
+deposit|high|From the advance amount, one month's rent shall be deducted towards painting charges and the cost of replacing all bulbs, taps and curtains.
+deposit|medium|The advance amount of Rs. 1,50,000 shall be refunded at the time of vacating, after deducting dues, if any.
+deposit|low|The Lessor shall return the advance amount within 7 days of the Lessee handing over vacant possession, after deducting only unpaid rent and bills, with supporting bills.
+deposit|low|The security deposit equal to three months' rent shall be refunded in full by bank transfer on the day the keys are returned.
+deposit|high|If the painting charges exceed one month's rent, the excess shall also be deducted from the advance.
+deposit|high|The advance amount shall not be refunded if the Lessee fails to give two months' notice before vacating.
+termination|low|Either party may terminate this lease by giving one month's notice in writing to the other party.
+termination|medium|The lease shall have a lock-in period of six months for both parties.
+termination|high|The Lessor may terminate this lease and ask the Lessee to vacate within one week if the Lessor requires the premises for his own use.
+termination|high|If the Lessee vacates before the end of eleven months, the entire advance amount shall be forfeited.
+termination|low|On expiry of the lease, it may be renewed for a further eleven months on mutually agreed terms.
+termination|medium|The Lessee shall give two months' notice in writing before vacating, while the Lessor shall give one month's notice.
+penalty|medium|Rent not paid by the 10th of the month shall carry interest at 18% per annum until paid.
+penalty|high|A fine of Rs. 1,000 per day shall be payable for every day of delay in paying the rent.
+penalty|high|If the Lessee overstays after the lease ends, he shall pay double the rent for every day of overstay along with damages decided by the Lessor.
+penalty|low|A one-time late fee of Rs. 200 shall apply if the rent is paid after the 10th of the month.
+penalty|medium|Any damage to the fittings listed in the schedule shall be repaired at the cost of the Lessee.
+changes|medium|On renewal after eleven months, the rent shall be increased by 5% over the last paid rent.
+changes|high|The Lessor may revise the rent and maintenance charges at any time by giving notice to the Lessee.
+changes|low|The rent shall not be increased during the period of this lease.
+changes|high|The Lessor may change the terms of this lease at his sole discretion, and the Lessee shall be bound by the changes.
+changes|low|Any increase in rent on renewal shall be decided by mutual consent and recorded in a fresh agreement.
+liability|high|The Lessee shall indemnify the Lessor against all losses, including those arising from defects in the building.
+liability|low|The Lessor shall be responsible for any damage caused by seepage, leakage or structural defects in the building.
+liability|medium|The Lessee shall be responsible for the safety of his own belongings and vehicles in the premises.
+liability|high|The Lessor shall not be liable for any loss, even if caused by the failure of the lift, pump or electrical fittings provided by him.
+privacy|medium|The Lessee shall provide copies of Aadhaar and PAN for police verification and for the Lessor's records.
+privacy|high|The Lessor may keep the Lessee's original Aadhaar card until the premises are vacated.
+privacy|low|The Lessor shall use the Lessee's ID documents only for police verification and shall not share them with anyone else.
+privacy|high|The lending app may access the borrower's SMS, contacts and gallery for verification and recovery.
+dispute|low|Any dispute arising under this lease shall be subject to the jurisdiction of the courts at Bengaluru.
+dispute|high|The Lessee shall not approach the Rent Controller or any court against the Lessor in respect of this lease.
+dispute|medium|Disputes shall first be referred to mediation by the apartment owners' association.
+dispute|low|Any dispute shall be resolved under Indian law by the competent court where the premises are situated.
+maintenance|low|The Lessor shall attend to major repairs such as seepage, plumbing and electrical faults within one week of written intimation.
+maintenance|low|Minor repairs below Rs. 1,000, such as replacing bulbs and tap washers, shall be done by the Lessee.
+maintenance|high|The Lessee shall get the entire flat painted at his own cost before vacating, irrespective of the period of stay.
+maintenance|high|All repairs including those to the roof, walls, drainage and borewell shall be carried out by the Lessee at his own cost.
+maintenance|medium|The Lessee shall get the water purifier, geyser and air conditioners serviced at his own cost every six months.
+maintenance|high|The Lessor or his family members may visit and inspect the premises at any time without notice.
+maintenance|low|The Lessor may inspect the premises once a month after giving 24 hours' prior notice to the Lessee.
+restrictions|low|The premises shall be used only for residential purposes by the Lessee and his family members.
+restrictions|medium|The Lessee shall not keep pets without the written consent of the Lessor.
+restrictions|high|The Lessee shall not have bachelor friends, relatives or guests staying in the premises.
+restrictions|high|The Lessee shall not cook non-vegetarian food in the premises.
+restrictions|medium|The Lessee shall follow the rules and bye-laws of the apartment owners' association.
+restrictions|low|The Lessee may have guests in a reasonable manner without disturbing the neighbours.
+ownership|low|The fittings and furniture listed in the schedule belong to the Lessor and shall be returned in the same condition, subject to normal wear and tear.
+ownership|medium|Any improvement made by the Lessee with the Lessor's consent shall become the property of the Lessor.
+ownership|high|Any furniture or articles left by the Lessee after vacating shall become the property of the Lessor without compensation.
+general|low|This lease is executed on e-stamp paper of the value prescribed under the Karnataka Stamp Act.
+general|low|The schedule property and the list of fittings form part of this lease deed.
+general|medium|The stamp duty and registration charges for this lease shall be borne by the Lessee.
+general|low|The stamp duty for this agreement shall be shared equally by both parties.
+general|low|This lease deed is executed in duplicate and each party shall keep one original.
+general|medium|The Lessee confirms that the terms of this agreement were explained to him in Kannada and he has understood them.
+payment|low|The Employee will receive a fixed salary of Rs. 4,80,000 per annum, paid on the last working day of each month.
+payment|high|Salary for the first three months shall be withheld as a security deposit and released only after confirmation.
+termination|low|After confirmation, either party may end the employment by giving 30 days' notice or salary in lieu of notice.
+termination|high|If the Employee resigns within the bond period of 3 years, he shall pay Rs. 3,00,000 to the Company.
+ownership|high|The Company shall keep the Employee's original degree certificates and mark sheets during the bond period.
+restrictions|high|For three years after leaving, the Employee shall not join any client or competitor of the Company anywhere in the world.
+penalty|high|If the Employee does not serve the full notice period, three months' gross salary shall be recovered from him.
+general|low|The Employee is entitled to earned leave, sick leave and holidays as per the Karnataka Shops and Commercial Establishments Act.
+payment|medium|The microfinance loan of Rs. 50,000 shall be repaid in weekly instalments collected at the group meeting.
+penalty|high|If any instalment is missed, the recovery agent may visit the borrower's home and workplace and contact the group members.
+penalty|low|Overdue amounts shall carry a penal charge of 2% of the overdue instalment only, as shown in the Key Fact Statement.
+payment|low|The Key Fact Statement given to the Borrower shows the annual percentage rate and all charges for this loan.
+termination|low|The Borrower may exit the loan during the cooling-off period by repaying the principal and proportionate interest.
+privacy|high|The Lender may publish the name and photograph of the defaulting borrower in the locality.
+dispute|low|The Borrower may complain to the Lender's grievance redressal officer and then to the RBI Ombudsman.
+# batch 4: real Indian drafting styles (Lessor/Lessee, Licensor/Licensee, PG, NBFC, appointment letters)
+payment|low|The Lessee shall pay a monthly rent of Rs.22,000/- (Rupees Twenty Two Thousand only) on or before the 5th of every English calendar month.
+payment|low|The Licensee shall pay the monthly license fee of Rs. 40,000/- in advance on or before the 7th day of each month by NEFT to the Licensor's account.
+payment|medium|The rent shall be paid in cash to the Lessor or his nominee on or before the 10th of every month.
+payment|low|The electricity charges as per the BESCOM meter and water charges as per actuals shall be paid by the Lessee directly.
+payment|medium|The Guest shall pay the monthly charges in advance, and no refund shall be given for days the Guest is away from the PG.
+payment|low|The society maintenance charges and property tax shall be borne by the Licensor.
+deposit|low|The interest free refundable security deposit shall be returned by the Licensor within 30 days of the Licensee handing over vacant possession.
+deposit|high|The Lessor shall deduct one month's rent from the deposit towards painting at the time of vacating, irrespective of the condition of the premises.
+deposit|high|The advance amount shall be returned to the Tenants only after the premises are let out to a new tenant.
+deposit|medium|The deposit shall be refunded after deducting the cost of repainting, deep cleaning and pending dues.
+deposit|high|The Owner shall decide the amount to be deducted from the advance for damages and her decision shall be final and binding.
+deposit|low|Any deduction from the security deposit shall be supported by bills and shown to the Lessee before the refund.
+termination|low|After the lock-in period, either party may terminate this agreement by giving one month's notice in writing to the other.
+termination|medium|If the Licensee vacates during the lock-in period of 12 months, he shall pay the license fee for the balance lock-in period.
+termination|high|If the Lessee vacates before completing the lock-in period, the entire security deposit shall stand forfeited.
+termination|medium|The Guest must give 30 days notice before vacating, failing which one month's charges shall be deducted from the deposit.
+termination|high|During probation, the Company may terminate your services at any time without notice or any payment in lieu of notice.
+termination|medium|After confirmation, either party may terminate the employment by giving 90 days notice or salary in lieu of notice.
+penalty|high|In case of delay in payment of any instalment, penal interest at 3% per month shall be charged and compounded monthly on the overdue amount.
+penalty|medium|A late payment charge of Rs. 500 shall be levied for every instalment paid after the due date.
+penalty|high|If you leave before completing 24 months of service, you shall pay the Company Rs. 4,00,000/- as liquidated damages.
+penalty|medium|If the employee leaves within 12 months of a sponsored certification, the actual course fee shall be recovered on a pro-rata basis.
+changes|high|The Lender may revise the rate of interest, fees and charges at its sole discretion from time to time without prior notice.
+changes|low|The rent shall be enhanced by 5% after completion of every 11 months on renewal.
+changes|high|The Owner may shift the Guest to any other room or sharing at any time.
+changes|medium|The probation period may be extended by the management if your performance is not satisfactory.
+liability|medium|The Owner is not responsible for the loss of any belongings of the Guest; the Guest shall use the locker provided.
+liability|high|The Company shall not be responsible for loss of the pledged gold under any circumstances, including theft from its own premises.
+liability|low|The Company shall keep the pledged ornaments in safe custody and shall be responsible for any loss while in its custody.
+privacy|high|The Lender may share the Borrower's personal information with group companies, partners and third parties for marketing and other purposes.
+privacy|high|In case of default, the Lender's agents may contact the Borrower's family members, references and employer for recovery.
+privacy|medium|The Lessee shall provide copies of Aadhaar of all occupants for police verification as required by law.
+privacy|low|The Lender shall use the Borrower's information only for processing the loan and as required by law.
+dispute|high|Any dispute shall be referred to a sole arbitrator appointed by the Lender, and the seat of arbitration shall be Mumbai.
+dispute|low|Any dispute shall be subject to the jurisdiction of the courts at Bengaluru, where the premises are situated.
+dispute|medium|Any dispute shall be settled by arbitration under the Arbitration and Conciliation Act, 1996 by an arbitrator appointed by mutual consent.
+maintenance|low|The Licensor shall carry out all major and structural repairs; day to day minor repairs shall be done by the Licensee at his own cost.
+maintenance|low|The Lessee shall maintain the premises in good and tenantable condition and hand it back subject to normal wear and tear.
+maintenance|high|The Lessee shall bear the cost of all repairs including structural repairs, leakage and seepage during the tenancy.
+maintenance|medium|The Lessor or his agent may inspect the premises at any reasonable time with prior intimation.
+maintenance|high|If the rent is not paid by the due date, the Landlord may disconnect the water and electricity supply to the premises.
+restrictions|medium|The Tenants shall not bring guests of the opposite gender and shall return to the premises before 10 PM.
+restrictions|medium|The Tenant shall not cook non-vegetarian food in the premises.
+restrictions|low|The Lessee shall not sub-let or under-let the premises or any part thereof.
+restrictions|low|The premises shall be used only for residential purposes and not for any commercial or illegal activity.
+restrictions|high|For a period of 12 months after leaving the Company, you shall not join any competitor or client of the Company.
+restrictions|medium|You may be required to work on weekends and holidays as per business needs, with a compensatory day off.
+restrictions|high|You may be required to work on weekends and holidays as per business needs without any additional compensation.
+ownership|high|If the Borrower fails to pay interest for three months, the Company may auction the pledged gold without further notice, and any surplus shall be retained by the Company.
+ownership|low|Any surplus from the sale of the pledged gold after recovering dues shall be paid back to the Borrower.
+ownership|low|Nothing in this agreement shall be construed as creating any tenancy in favour of the Licensee.
+general|low|This agreement shall be registered with the Sub-Registrar and the stamp duty and registration charges shall be shared equally.
+general|low|The Licensee shall cooperate in police verification as required by law.
+general|low|The Borrower may repay the loan at any time without any prepayment charge.
+general|low|You will be entitled to 18 days of paid leave per year in addition to public holidays.
+maintenance|low|The Tenant shall not make any structural alterations to the premises without the written consent of the Owner.
+maintenance|low|The Lessee shall not carry out any additions or alterations to the house without prior permission of the Lessor.
+maintenance|low|No alterations shall be made to the flat by the Tenant except minor fixtures that can be removed without damage.
+deposit|low|The security deposit shall be refunded without interest when the Tenant vacates, after deducting only unpaid rent and charges.

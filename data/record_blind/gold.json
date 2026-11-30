@@ -1,0 +1,5 @@
+{"nil_ec.txt":{"id":"ec","fields":{"Survey number":"23/1"},"flags":["Nil EC"],"noflags":["loan"]},
+ "gift_deed.txt":{"id":"giftdeed","fields":{"Survey number":"112/2","Relation":null},"flags":["conditions"],"noflags":["Acceptance"]},
+ "partition_deed.txt":{"id":"partition","fields":{"Schedule A":"Sri. H. Ravi","Schedule B":"Sri. H. Suresh","Schedule C":"Smt. Gowramma"},"flags":["registered"],"noflags":[]},
+ "affidavit.txt":{"id":"affidavit","fields":{"Person swearing (deponent)":"Smt. Nirmala Hegde"},"flags":["oath"],"noflags":["Notary or oath"]},
+ "conversion_order.txt":{"id":"conversion","fields":{"Survey number":"88/3","Allowed use":"residential"},"flags":["time limit"],"noflags":[]}}

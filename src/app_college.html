@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinePrint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a reviewer's desk. The contract sits on paper in the middle, marked up with
+   highlighter colours by risk; the assistant sits beside it. */
+:root {
+  --bg: #eef0f4;
+  --paper: #ffffff;
+  --ink: #171b26;
+  --muted: #5b6273;
+  --line: #dde1e8;
+  --accent: #2442c7;
+  --accent-soft: #e6eaff;
+  --high: #c8254f;
+  --med: #a86b00;
+  --low: #1d7f53;
+  --hl-high: rgba(255, 86, 120, .26);
+  --hl-med: rgba(255, 196, 30, .42);
+  --hl-low: rgba(40, 190, 120, .24);
+  --font-doc: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(20, 26, 40, .06), 0 4px 16px rgba(20, 26, 40, .05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1117; --paper: #161a23; --ink: #e7e9ef; --muted: #9aa1b1; --line: #2a303c;
+    --accent: #8ea0ff; --accent-soft: #1f2645;
+    --high: #ff6f8e; --med: #f0b43a; --low: #4fd39a;
+    --hl-high: rgba(255, 90, 125, .30); --hl-med: rgba(255, 196, 30, .28); --hl-low: rgba(60, 210, 140, .22);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1117; --paper: #161a23; --ink: #e7e9ef; --muted: #9aa1b1; --line: #2a303c;
+  --accent: #8ea0ff; --accent-soft: #1f2645;
+  --high: #ff6f8e; --med: #f0b43a; --low: #4fd39a;
+  --hl-high: rgba(255, 90, 125, .30); --hl-med: rgba(255, 196, 30, .28); --hl-low: rgba(60, 210, 140, .22);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-ui); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-doc); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num, .tab-num { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1240px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+.brand b { font-family: var(--font-doc); font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+.brand b i { font-style: normal; background: linear-gradient(transparent 55%, var(--hl-med) 55%); padding: 0 2px; }
+.brand span { color: var(--muted); font-size: 13px; }
+nav.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+nav.tabs button { border: 1px solid transparent; background: none; padding: 7px 12px; border-radius: 8px; color: var(--muted); font-weight: 500; font-size: 14px; }
+nav.tabs button:hover { color: var(--ink); background: var(--paper); }
+nav.tabs button[aria-selected="true"] { color: var(--accent); background: var(--accent-soft); }
+
+main { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
+.view[hidden] { display: none; }
+
+/* intro + picker */
+.intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: end; margin-bottom: 18px; }
+.intro h1 { font-size: clamp(28px, 4vw, 40px); }
+.intro p { color: var(--muted); margin: 8px 0 0; max-width: 60ch; }
+.picker { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.picker button { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 7px 14px; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; }
+.picker button:hover { border-color: var(--accent); }
+.picker button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.paste { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.paste textarea { width: 100%; min-height: 180px; border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: var(--bg); font: 15px/1.5 var(--font-doc); resize: vertical; }
+.paste .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.paste small { color: var(--muted); }
+.btn { border: 0; border-radius: 8px; background: var(--accent); color: #fff; padding: 9px 16px; font-weight: 600; }
+:root[data-theme="dark"] .btn { color: #0e1117; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #0e1117; } }
+.btn.ghost { background: none; color: var(--accent); border: 1px solid var(--line); font-weight: 500; }
+
+/* upload */
+.upload-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; }
+.drop { border: 2px dashed var(--line); border-radius: var(--radius); background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 18px; cursor: pointer; min-height: 180px; }
+.drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.drop b { font-size: 16px; }
+.drop small { color: var(--muted); }
+.drop svg { color: var(--accent); }
+.status { font-size: 13.5px; color: var(--muted); min-height: 20px; }
+.status.ok { color: var(--low); } .status.err { color: var(--high); }
+.status .spin { display: inline-block; width: 11px; height: 11px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -1px; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--low); font-weight: 600; }
+.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--low); animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.overlay { position: fixed; inset: 0; z-index: 50; background: color-mix(in srgb, var(--accent) 18%, transparent); display: none; place-items: center; pointer-events: none; }
+.overlay.on { display: grid; }
+.overlay div { background: var(--paper); border: 2px dashed var(--accent); border-radius: 16px; padding: 28px 40px; font-family: var(--font-doc); font-size: 24px; font-weight: 600; }
+.btn.primary-pill { border-radius: 999px; padding: 7px 16px; }
+.copybox { width: 100%; min-height: 140px; margin-top: 8px; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--bg); }
+
+/* summary band */
+.summary { display: grid; grid-template-columns: 300px 1fr; gap: 16px; margin-bottom: 16px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.verdict { padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 10px; }
+.verdict .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.gauge { display: flex; align-items: center; gap: 14px; }
+.gauge svg { flex: none; }
+.gauge .vt { font-family: var(--font-doc); font-size: 21px; font-weight: 600; line-height: 1.2; }
+.counts { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; border: 1px solid currentColor; white-space: nowrap; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.high { color: var(--high); } .pill.medium { color: var(--med); } .pill.low { color: var(--low); }
+.metrics { padding: 16px 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 14px; align-content: start; }
+.metrics h3 { grid-column: 1 / -1; font-size: 17px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.metrics h3 small { font: 13px var(--font-ui); color: var(--muted); }
+.term { border-left: 3px solid var(--line); padding: 2px 0 2px 10px; }
+.term .k { font-size: 12.5px; color: var(--muted); }
+.term .v { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 16px; }
+.term.flag { border-left-color: var(--high); }
+.term.flag .v { color: var(--high); }
+.term button { all: unset; cursor: pointer; }
+.term button:hover .v { text-decoration: underline; }
+.read { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; font-size: 13px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 2px; }
+.bar { height: 8px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 4px; }
+.bar.before i { background: var(--muted); }
+
+/* main two-column layout */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 16px; align-items: start; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.seg { display: inline-flex; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
+.seg button { border: 0; background: none; padding: 5px 10px; border-radius: 6px; font-size: 13.5px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.doc-title { font-family: var(--font-doc); font-size: 15px; color: var(--muted); letter-spacing: .04em; }
+
+.clauses { display: flex; flex-direction: column; gap: 10px; }
+.clause { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 12px 18px; position: relative; box-shadow: var(--shadow); }
+.clause::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; background: var(--low); }
+.clause.r-medium::before { background: var(--med); } .clause.r-high::before { background: var(--high); }
+.clause.flash { animation: flash 1.4s ease; }
+@keyframes flash { 0%, 40% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: var(--shadow); } }
+.clause header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+.clause .no { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.clause .hd { font-weight: 600; }
+.chip { font-size: 12px; padding: 1px 8px; border-radius: 6px; background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.clause header .pill { margin-left: auto; }
+.orig { font-family: var(--font-doc); font-size: 16.5px; line-height: 1.55; margin: 0; }
+mark { color: inherit; padding: 0 1px; border-radius: 2px; background: var(--hl-med); }
+mark.m-high { background: var(--hl-high); } mark.m-good { background: var(--hl-low); }
+.plain { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--bg); font-size: 15px; }
+.lbl { display: block; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+.flags { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.flags li { display: grid; grid-template-columns: 150px 1fr; gap: 10px; font-size: 14px; align-items: baseline; }
+.flags .tag { font-weight: 600; font-size: 13px; }
+.flags .tag.t-bad { color: var(--high); } .flags .tag.t-warn { color: var(--med); } .flags .tag.t-good { color: var(--low); }
+.ask { margin-top: 10px; font-size: 14.5px; border-left: 3px solid var(--accent); padding: 4px 0 4px 10px; }
+.clause footer { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.ent { font-family: var(--font-mono); font-size: 12px; padding: 1px 7px; border-radius: 6px; border: 1px dashed var(--line); color: var(--muted); }
+.ent b { font-weight: 500; color: var(--ink); }
+.link { margin-left: auto; background: none; border: 0; color: var(--accent); font-size: 13.5px; font-weight: 500; padding: 2px 0; }
+.link:hover { text-decoration: underline; }
+.view-plain .orig { display: none; }
+.view-plain .plain { margin-top: 0; background: none; padding: 0; font-family: var(--font-doc); font-size: 16.5px; }
+.view-plain .plain .lbl { display: none; }
+.view-orig .plain { display: none; }
+.empty { padding: 24px; text-align: center; color: var(--muted); }
+
+/* assistant */
+.side { position: sticky; top: 70px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 86px); }
+.chat { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.chat-h { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
+.avatar { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--paper); display: grid; place-items: center; font-family: var(--font-doc); font-weight: 600; font-size: 17px; flex: none; }
+.chat-h b { display: block; font-size: 15px; }
+.chat-h small { color: var(--muted); font-size: 12.5px; }
+.msgs { padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; min-height: 220px; flex: 1; }
+.msg { max-width: 92%; font-size: 14.5px; padding: 9px 12px; border-radius: 12px; }
+.msg.me { align-self: flex-end; background: var(--accent); color: var(--paper); border-bottom-right-radius: 4px; }
+.msg.bot { align-self: flex-start; background: var(--bg); border-bottom-left-radius: 4px; }
+.msg.bot p { margin: 0 0 6px; } .msg.bot p:last-child { margin: 0; }
+.msg .meta { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+.msg .cref { all: unset; cursor: pointer; font-weight: 600; color: var(--accent); }
+.msg .cref:hover { text-decoration: underline; }
+.msg ul { margin: 4px 0; padding-left: 18px; }
+.sugg { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+.sugg button { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 4px 10px; font-size: 13px; }
+.sugg button:hover { border-color: var(--accent); color: var(--accent); }
+.ask-row { display: flex; gap: 8px; padding: 10px 14px 14px; border-top: 1px solid var(--line); }
+.ask-row input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--bg); }
+.missing { padding: 12px 14px; }
+.missing h3 { font-size: 16px; margin-bottom: 6px; }
+.missing ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
+.missing p { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* under the hood */
+.hood-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 16px; }
+.hood-top h1 { font-size: 30px; flex-basis: 100%; }
+.hood-top p { margin: 0; color: var(--muted); flex-basis: 100%; max-width: 75ch; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.field select, .field textarea, .field input { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--paper); color: var(--ink); font-size: 14.5px; }
+.field textarea { min-height: 64px; font-family: var(--font-doc); font-size: 15.5px; resize: vertical; }
+.pipe { display: flex; flex-direction: column; gap: 0; position: relative; }
+.step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; position: relative; padding-bottom: 14px; }
+.step::before { content: ""; position: absolute; left: 21px; top: 36px; bottom: 0; width: 2px; background: var(--line); }
+.step:last-child::before { display: none; }
+.step .n { width: 44px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); display: grid; place-items: center; font-family: var(--font-mono); font-weight: 500; color: var(--accent); z-index: 1; }
+.step .body { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); min-width: 0; }
+.step h3 { font-size: 17px; }
+.step .what { color: var(--muted); font-size: 13.5px; margin: 2px 0 10px; max-width: 80ch; }
+.code { font-family: var(--font-mono); font-size: 13px; background: var(--bg); border-radius: 8px; padding: 8px 10px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+.toks { display: flex; flex-wrap: wrap; gap: 5px; }
+.tok { font-family: var(--font-mono); font-size: 12.5px; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); border: 1px solid transparent; }
+.tok.stop { background: none; color: var(--muted); text-decoration: line-through; border-color: var(--line); }
+.tok.kw { background: var(--hl-low); } .tok.lexf { background: var(--hl-med); } .tok.bi { background: var(--bg); border-color: var(--line); }
+.tok .arr { color: var(--muted); }
+.hbars { display: grid; grid-template-columns: 150px minmax(0, 1fr) 52px; gap: 5px 10px; align-items: center; font-size: 13.5px; }
+.hbars .t { height: 14px; background: var(--bg); border-radius: 4px; position: relative; }
+.hbars .t i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--accent) 45%, var(--paper)); min-width: 2px; }
+.hbars .top i { background: var(--accent); }
+.hbars .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.hbars .top-l { font-weight: 600; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+table.t { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+table.t th, table.t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+table.t td.r, table.t th.r { text-align: right; font-variant-numeric: tabular-nums; }
+.formula { font-family: var(--font-mono); font-size: 13.5px; background: var(--bg); padding: 10px 12px; border-radius: 8px; margin-top: 10px; line-height: 1.8; }
+.formula b { color: var(--accent); }
+
+/* performance */
+.perf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+.tile { padding: 14px 16px; }
+.tile .k { font-size: 13px; color: var(--muted); }
+.tile .v { font-family: var(--font-doc); font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tile .s { font-size: 12.5px; color: var(--muted); }
+.panel { padding: 16px 18px; margin-bottom: 14px; }
+.panel h2 { font-size: 21px; margin-bottom: 4px; }
+.panel > p { color: var(--muted); margin: 0 0 12px; font-size: 14px; max-width: 80ch; }
+.cm-wrap { overflow-x: auto; }
+table.cm { border-collapse: separate; border-spacing: 2px; font-size: 12px; font-variant-numeric: tabular-nums; }
+table.cm th { font-weight: 500; color: var(--muted); padding: 2px 4px; white-space: nowrap; }
+table.cm th.rot { height: 110px; vertical-align: bottom; }
+table.cm th.rot span { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; }
+table.cm td { width: 34px; height: 30px; text-align: center; border-radius: 4px; }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.words div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.words b { display: block; font-size: 13.5px; margin-bottom: 4px; }
+.addform { display: grid; grid-template-columns: 1fr 170px 130px auto; gap: 10px; align-items: end; }
+.note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+.okmsg { color: var(--low); font-weight: 500; }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+.about .prose { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 26px; box-shadow: var(--shadow); }
+.prose h1 { font-size: 32px; margin-bottom: 6px; }
+.prose h2 { font-size: 21px; margin: 22px 0 6px; }
+.prose p, .prose li { max-width: 70ch; }
+.prose .lead { font-size: 17px; color: var(--muted); }
+.arch { overflow-x: auto; margin: 10px 0; }
+.arch svg { max-width: 100%; height: auto; min-width: 640px; }
+.disclaimer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 20px; }
+
+@media (max-width: 1020px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { position: static; max-height: none; }
+  .msgs { max-height: 380px; }
+  .summary, .intro, .about { grid-template-columns: 1fr; }
+  .picker { justify-content: flex-start; }
+  .perf-grid { grid-template-columns: repeat(2, 1fr); }
+  .two { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .flags li { grid-template-columns: 1fr; gap: 0; }
+  .hbars { grid-template-columns: 100px minmax(0, 1fr) 44px; }
+  .addform { grid-template-columns: 1fr; }
+  .upload-grid { grid-template-columns: 1fr; }
+  .brand span { display: none; }
+  .top { position: static; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><b>Fine<i>Print</i></b><span>reads the small print before you sign</span></div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-read" aria-selected="true" data-view="read">Read a contract</button>
+      <button role="tab" id="tab-hood" aria-selected="false" data-view="hood">Under the hood</button>
+      <button role="tab" id="tab-perf" aria-selected="false" data-view="perf">How well it works</button>
+      <button role="tab" id="tab-about" aria-selected="false" data-view="about">About the project</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ READ ============ -->
+<section class="view" id="view-read" role="tabpanel" aria-labelledby="tab-read">
+  <div class="intro">
+    <div>
+      <h1>Know what you are signing.</h1>
+      <p>Upload a real agreement (PDF or Word), paste one, or try a sample. Works for rental agreements, loans, app terms and job offers. FinePrint splits it into clauses, flags the unfair ones, rewrites them in plain language from your side, and answers your questions.</p>
+    </div>
+    <div class="picker" id="picker" role="group" aria-label="Choose a document"></div>
+  </div>
+  <div class="paste" id="paste" hidden>
+    <div class="upload-grid">
+      <label class="drop" id="drop" for="fileIn">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>
+        <b>Drop your agreement here</b>
+        <small>or click to choose a file<br>PDF, Word (.docx) or text · read only in your browser, never uploaded</small>
+        <input type="file" id="fileIn" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
+      </label>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <label for="pasteText" class="lbl" style="margin:0">Or paste the text · edit it and the report updates as you type</label>
+          <span class="live" id="liveTag" hidden>Live</span>
+        </div>
+        <textarea id="pasteText" placeholder="1. Rent: The Tenant shall pay..."></textarea>
+        <div class="row">
+          <button class="btn" id="analyseBtn" type="button">Check this agreement</button>
+          <span class="status" id="status" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="overlay" id="overlay" aria-hidden="true"><div>Drop to check this agreement</div></div>
+  <div class="summary">
+    <div class="card verdict" id="verdict"></div>
+    <div class="card metrics" id="metrics"></div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Filter by risk" id="filter">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="high" aria-pressed="false">High risk</button>
+          <button type="button" data-f="medium" aria-pressed="false">Watch out</button>
+          <button type="button" data-f="low" aria-pressed="false">Fair</button>
+        </div>
+        <div class="seg" role="group" aria-label="Text view" id="textview">
+          <button type="button" data-v="both" aria-pressed="true">Both</button>
+          <button type="button" data-v="orig" aria-pressed="false">Original</button>
+          <button type="button" data-v="plain" aria-pressed="false">Plain language</button>
+        </div>
+      </div>
+      <div class="clauses" id="clauses"></div>
+    </div>
+    <aside class="side">
+      <div class="card chat">
+        <div class="chat-h"><div class="avatar" aria-hidden="true">F</div><div><b>Ask about this contract</b><small>Answers come only from the clauses on this page</small></div></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="sugg" id="sugg"></div>
+        <form class="ask-row" id="askForm">
+          <label for="askInput" class="sr" hidden>Your question</label>
+          <input id="askInput" autocomplete="off" placeholder="e.g. Can I leave early?">
+          <button class="btn" type="submit">Ask</button>
+        </form>
+      </div>
+      <div class="card missing" id="missing"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ UNDER THE HOOD ============ -->
+<section class="view" id="view-hood" role="tabpanel" aria-labelledby="tab-hood" hidden>
+  <div class="hood-top">
+    <h1>How FinePrint reads one clause</h1>
+    <p>Every step below is computed live in your browser. Choose a clause from the current document, or type your own sentence and watch each stage update.</p>
+    <div class="field" style="flex:1 1 320px"><label for="hoodSel">Clause from the current document</label><select id="hoodSel"></select></div>
+    <div class="field" style="flex:2 1 420px"><label for="hoodText">Or edit the text</label><textarea id="hoodText"></textarea></div>
+  </div>
+  <div class="pipe" id="pipe"></div>
+</section>
+
+<!-- ============ PERFORMANCE ============ -->
+<section class="view" id="view-perf" role="tabpanel" aria-labelledby="tab-perf" hidden>
+  <div class="hood-top">
+    <h1>How well it works</h1>
+    <p id="perfIntro">Stratified 5-fold cross-validation on the labelled clause dataset: each clause is predicted by a model that never saw it during training.</p>
+  </div>
+  <div class="perf-grid" id="tiles"></div>
+  <div class="card panel">
+    <h2>Why a hybrid? Comparing the three risk detectors</h2>
+    <p>The statistical model learns word patterns from data; the rule lexicon encodes legal knowledge (who holds the power, what is one-sided). Neither is enough alone. Combining them gives the best result.</p>
+    <div id="cmpBars"></div>
+    <div style="margin-top:14px" id="riskTable"></div>
+  </div>
+  <div class="card panel">
+    <h2>Topic classifier: where it gets confused</h2>
+    <p>Rows are the true topic, columns the predicted topic. Darker cells hold more clauses; the diagonal is correct. Hover a cell for the count.</p>
+    <div class="cm-wrap" id="cm"></div>
+    <div style="margin-top:14px" id="perClass"></div>
+  </div>
+  <div class="card panel">
+    <h2>Words the model relies on most</h2>
+    <p>For each topic, the stems and bigrams with the highest log-likelihood ratio against the other topics. Features starting with KW_ come from the topic keyword gazetteer.</p>
+    <div class="words" id="words"></div>
+  </div>
+  <div class="card panel">
+    <h2>Teach it a new clause</h2>
+    <p>Naive Bayes retrains in milliseconds. Add a labelled clause and the live model, the analysis and the scores above update immediately.</p>
+    <form class="addform" id="addForm">
+      <div class="field"><label for="addText">Clause text</label><input id="addText" required placeholder="The Owner may sell the furniture at any time without informing the Tenant."></div>
+      <div class="field"><label for="addCat">Topic</label><select id="addCat"></select></div>
+      <div class="field"><label for="addRisk">Risk</label><select id="addRisk"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+      <button class="btn" type="submit">Add and retrain</button>
+    </form>
+    <div class="note" id="addNote"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="view-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+  <div class="about">
+    <div class="prose">
+      <h1>FinePrint: an NLP assistant for everyday contracts</h1>
+      <p class="lead">Most people sign rental agreements, loan papers, app terms and job offers without reading them, because they are long and written in legal language. FinePrint reads the document for them, finds the clauses that can hurt them, explains each one in plain words and suggests what to ask for instead.</p>
+
+      <h2>Problem statement</h2>
+      <p>Given the text of a contract, identify each clause, decide what it is about and how risky it is for the person signing, extract the key numbers, rewrite it in plain language, and answer the reader's questions about it, all with explanations a non-lawyer can trust.</p>
+
+      <h2>Architecture</h2>
+      <div class="arch" id="arch"></div>
+
+      <h2>NLP techniques used</h2>
+      <table class="t">
+        <thead><tr><th>Stage</th><th>Technique</th><th>Where to see it</th></tr></thead>
+        <tbody>
+          <tr><td>Clause segmentation</td><td>Rule-based splitting on numbering patterns; sentence boundary detection with abbreviation handling (Rs., Pvt., Ltd.)</td><td>Under the hood, step 1</td></tr>
+          <tr><td>Normalisation</td><td>Lower-casing; money, percentages and numbers mapped to placeholder tokens</td><td>Step 2</td></tr>
+          <tr><td>Tokenisation and stopwords</td><td>Domain-specific stopword list that keeps meaning-flipping words (not, without, any, only)</td><td>Step 3</td></tr>
+          <tr><td>Stemming</td><td>Suffix-stripping stemmer (simplified Porter)</td><td>Step 4</td></tr>
+          <tr><td>Feature engineering</td><td>Unigrams + bigrams, topic gazetteer features, lexicon-hit features</td><td>Step 5</td></tr>
+          <tr><td>Topic classification</td><td>Multinomial Naive Bayes, Laplace smoothing, 12 classes</td><td>Step 6</td></tr>
+          <tr><td>Risk detection</td><td>Hybrid: Naive Bayes + weighted rule lexicon with actor detection (who holds the power)</td><td>Step 7</td></tr>
+          <tr><td>Information extraction</td><td>Regex-based NER: money, percentages, durations, dates, parties, laws, places; key-term slot filling</td><td>Step 8, key terms</td></tr>
+          <tr><td>Text simplification</td><td>Lexical substitution of legalese, perspective shift to "you", pronoun resolution, subject-verb agreement repair</td><td>Step 9</td></tr>
+          <tr><td>Readability</td><td>Flesch Reading Ease with a syllable estimator, before vs after rewriting</td><td>Summary band</td></tr>
+          <tr><td>Document classification</td><td>Keyword-evidence scoring for document type (rental, loan, app, job)</td><td>Step 10</td></tr>
+          <tr><td>Question answering</td><td>Intent detection (keywords + Naive Bayes) and BM25 retrieval over clauses</td><td>Assistant panel</td></tr>
+          <tr><td>Summarisation</td><td>TextRank (PageRank over TF-IDF cosine similarity graph)</td><td>Step 10</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Real-world impact</h2>
+      <ul>
+        <li>Tenants see unfair deposit, lock-in and entry clauses before paying lakhs as a deposit.</li>
+        <li>Borrowers see the real yearly cost of an instant loan (APR), not the "2.5% per month" headline, and spot contact-list access used by predatory loan apps.</li>
+        <li>Freshers spot bonds, certificate retention and non-compete clauses in offer letters.</li>
+        <li>App users see who gets their data and photos.</li>
+      </ul>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li>The labelled dataset is small (written for this project), so the topic and risk models make mistakes; the confusion matrix shows where.</li>
+        <li>Rule-based rewriting handles common legal phrases, not every sentence structure.</li>
+        <li>English only for documents; questions accept some Hinglish keywords.</li>
+      </ul>
+
+      <h2>Future scope</h2>
+      <ul>
+        <li>Fine-tune a transformer (for example Legal-BERT) on a larger annotated set such as CUAD.</li>
+        <li>OCR for scanned or photographed agreements; Hindi and regional-language support.</li>
+        <li>Compare a clause against a "fair standard" template and generate a counter-proposal letter.</li>
+      </ul>
+
+      <p class="disclaimer">FinePrint is an educational NLP project. It is not legal advice; for an important agreement, consult a lawyer. Legal notes in the tips refer to the Model Tenancy Act, 2021 (deposit cap where adopted by a state), RBI's Digital Lending Directions, 2025, Section 27 of the Indian Contract Act, 1872, and the Supreme Court's 2024 CORE judgment on one-sided arbitrator appointments.</p>
+    </div>
+    <div class="card panel" id="aboutStats"></div>
+  </div>
+</section>
+</main>
+
+<script>/*__JSZIP__*/</script>
+<script type="module">/*__PDFWORKER__*/</script>
+<script type="module">/*__PDFJS__*/</script>
+<script>
+/*__ENGINE__*/
+</script>
+<script>
+/*__DATA__*/
+</script>
+<script>
+(function () {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pct = x => Math.round(x * 100) + '%';
+  const RISK_LABEL = { high: 'High risk', medium: 'Watch out', low: 'Fair' };
+  const CAT = FP.CATEGORIES;
+
+  let rows = FP.parseDataset(FP_DATA.dataset);
+  let model = FP.train(rows, self.FP_LR || null, { lr: !!self.FP_LR }), added = 0;
+  let A = null;           // current analysis
+  let current = 'rental'; // current sample key or 'custom'
+  let cvCache = null;
+
+  const SAMPLES = FP_DATA.samples;
+  const SUGGEST = {
+    rental: ['Should I sign this?', 'Can I leave early?', 'Will I get my deposit back?', 'Can the owner enter without telling me?', 'Who pays for repairs?', 'What is missing?'],
+    loan: ['What is the real interest?', 'What happens if I miss an EMI?', 'Can they call my family?', 'Can I close the loan early?', 'Should I sign this?'],
+    app: ['Do they own my photos?', 'Will they share my data?', 'Can I get a refund?', 'Can I delete my data?', 'Should I sign this?'],
+    job: ['Can I quit?', 'Can they keep my certificates?', 'Can I join a competitor later?', 'Do they own my side project?', 'What is missing?'],
+    custom: ['Should I sign this?', 'Can I leave early?', 'What happens if I pay late?', 'Will they share my data?', 'What is missing?']
+  };
+
+  /* ---------- tabs (hash routing) ---------- */
+  const VIEWS = ['read', 'hood', 'perf', 'about'];
+  function show(v) {
+    if (!VIEWS.includes(v)) v = 'read';
+    VIEWS.forEach(x => { $('#view-' + x).hidden = x !== v; $('#tab-' + x).setAttribute('aria-selected', String(x === v)); });
+    if (v === 'perf') renderPerf();
+    if (v === 'hood') renderHood();
+    if (v === 'about') renderAbout();
+  }
+  $$('nav.tabs button').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.view;
+    try { history.replaceState(null, '', v === 'read' ? location.pathname + location.search : '#' + v); } catch (e) {}
+    show(v); window.scrollTo({ top: 0 });
+  }));
+  window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+  /* ---------- sample picker ---------- */
+  const picker = $('#picker');
+  Object.keys(SAMPLES).forEach(k => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = SAMPLES[k].label;
+    b.addEventListener('click', () => { $('#paste').hidden = true; load(k); });
+    picker.appendChild(b);
+  });
+  const own = document.createElement('button'); own.type = 'button'; own.dataset.k = 'custom'; own.className = 'btn primary-pill'; own.textContent = 'Upload your agreement';
+  own.addEventListener('click', () => {
+    $('#paste').hidden = false; $$('#picker button').forEach(x => x.setAttribute('aria-pressed', String(x === own)));
+    $('#pasteText').focus();
+  });
+  picker.appendChild(own);
+  /* ---------- real documents: upload, extract, live re-check ---------- */
+  const status = (msg, cls, busy) => { const el = $('#status'); el.className = 'status ' + (cls || ''); el.innerHTML = (busy ? '<span class="spin"></span>' : '') + esc(msg); };
+  let liveTimer = null, sourceName = null;
+  function checkText(text, name, live) {
+    const words = text.trim().split(/\s+/).length;
+    if (words < 15) { status('Add a few clauses (15+ words) to check.', 'err'); return; }
+    const t0 = performance.now();
+    current = 'custom'; sourceName = name || 'Pasted text';
+    analyseText(text, live);
+    const ms = Math.round(performance.now() - t0);
+    const n = A.clauses.filter(c => !c.intro).length;
+    status(`${sourceName}: ${n} clauses checked in ${ms} ms. Edit the text and the report updates live.`, 'ok');
+    $('#liveTag').hidden = false;
+  }
+  $('#analyseBtn').addEventListener('click', () => checkText($('#pasteText').value, sourceName && current === 'custom' ? sourceName : 'Pasted text'));
+  $('#pasteText').addEventListener('input', () => {
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(() => { if ($('#pasteText').value.trim().split(/\s+/).length >= 15) checkText($('#pasteText').value, sourceName || 'Pasted text', A && current === 'custom'); }, 450);
+  });
+
+  async function readPdf(file) {
+    if (!window.pdfjsLib) throw new Error('The PDF reader has not loaded yet. Wait a second and try again.');
+    const data = new Uint8Array(await file.arrayBuffer());
+    const pdf = await pdfjsLib.getDocument({ data, isEvalSupported: false, useSystemFonts: true }).promise;
+    const pages = []; let chars = 0;
+    for (let p = 1; p <= pdf.numPages; p++) {
+      status(`Reading page ${p} of ${pdf.numPages}…`, '', true);
+      const page = await pdf.getPage(p);
+      const tc = await page.getTextContent();
+      const lines = []; let cur = null;
+      for (const it of tc.items) {
+        if (typeof it.str !== 'string') continue;
+        const x = it.transform[4], y = it.transform[5], h = Math.abs(it.transform[3]) || it.height || 10;
+        if (!cur || Math.abs(cur.y - y) > h * 0.5) { cur = { y, h, text: '', end: x }; lines.push(cur); }
+        if (cur.text && x - cur.end > h * 0.15 && !/\s$/.test(cur.text) && !/^\s/.test(it.str)) cur.text += ' ';
+        cur.text += it.str; cur.end = x + (it.width || 0);
+        if (it.hasEOL) cur = null;
+      }
+      const ls = lines.filter(l => l.text.trim());
+      const gaps = ls.slice(1).map((l, i) => Math.abs(ls[i].y - l.y)).filter(g => g > 0).sort((a, b) => a - b);
+      const med = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 12;
+      let out = '';
+      ls.forEach((l, i) => { if (i && Math.abs(ls[i - 1].y - l.y) > med * 1.45) out += '\n'; out += l.text.trim() + '\n'; chars += l.text.length; });
+      pages.push(out);
+    }
+    if (chars < 40 * pdf.numPages) throw new Error('This PDF looks scanned (it has almost no text layer). Run it through your phone or PC scanner app with text recognition (OCR), or paste the text.');
+    return { text: pages.join('\n'), pages: pdf.numPages };
+  }
+  async function readDocx(file) {
+    if (!window.JSZip) throw new Error('The Word reader did not load.');
+    const zip = await JSZip.loadAsync(await file.arrayBuffer());
+    const f = zip.file('word/document.xml'); if (!f) throw new Error('This does not look like a Word .docx file.');
+    const xml = new DOMParser().parseFromString(await f.async('string'), 'application/xml');
+    const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+    // numbering can live on the paragraph or on its style (e.g. "List Number")
+    const styleNum = {};
+    const sf = zip.file('word/styles.xml');
+    if (sf) {
+      const sx = new DOMParser().parseFromString(await sf.async('string'), 'application/xml');
+      for (const st of sx.getElementsByTagNameNS(W, 'style')) {
+        const np = st.getElementsByTagNameNS(W, 'numPr')[0];
+        if (np) styleNum[st.getAttribute('w:styleId')] = np;
+      }
+    }
+    const counters = {}; const paras = [];
+    for (const p of xml.getElementsByTagNameNS(W, 'p')) {
+      let t = '';
+      const walk = n => { for (const c of n.childNodes) { if (c.namespaceURI === W && c.localName === 't') t += c.textContent; else if (c.namespaceURI === W && c.localName === 'tab') t += ' '; else if (c.namespaceURI === W && (c.localName === 'br' || c.localName === 'cr')) t += '\n'; else if (c.nodeType === 1 && c.localName !== 'p') walk(c); } };
+      walk(p);
+      if (!t.trim()) continue;
+      const ps = p.getElementsByTagNameNS(W, 'pStyle')[0]?.getAttribute('w:val');
+      const np = p.getElementsByTagNameNS(W, 'numPr')[0] || (ps && styleNum[ps]);
+      if (np && !/^\s*(\d+(\.\d+)*[.)]|\([a-z0-9]+\))/i.test(t)) {        // Word auto-numbering is not part of the text
+        const id = np.getElementsByTagNameNS(W, 'numId')[0]?.getAttribute('w:val') || '0';
+        const lvl = +(np.getElementsByTagNameNS(W, 'ilvl')[0]?.getAttribute('w:val') || 0);
+        const key = id + ':' + lvl; counters[key] = (counters[key] || 0) + 1;
+        if (lvl === 0) Object.keys(counters).forEach(k => { if (k.startsWith(id + ':') && k !== key) counters[k] = 0; });
+        t = (lvl === 0 ? counters[key] + '. ' : '(' + String.fromCharCode(96 + Math.min(26, counters[key])) + ') ') + t;
+      }
+      paras.push(t.trim());
+    }
+    return { text: paras.join('\n\n'), pages: null };
+  }
+  async function handleFile(file) {
+    if (!file) return;
+    $('#paste').hidden = false; $$('#picker button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === 'custom')));
+    const name = file.name, lower = name.toLowerCase();
+    status(`Opening ${name}…`, '', true);
+    try {
+      let res;
+      if (lower.endsWith('.pdf') || file.type === 'application/pdf') res = await readPdf(file);
+      else if (lower.endsWith('.docx')) res = await readDocx(file);
+      else if (/\.(txt|md|text)$/.test(lower) || (file.type || '').startsWith('text/')) res = { text: await file.text(), pages: null };
+      else if (lower.endsWith('.doc')) throw new Error('Old .doc files are not supported. Open it in Word and save as .docx or PDF.');
+      else if ((file.type || '').startsWith('image/')) throw new Error('This is a photo. FinePrint reads PDF, Word and text files. Use a scanner app with text recognition to make a PDF, or paste the text.');
+      else throw new Error('Unsupported file type. Use PDF, .docx or .txt.');
+      $('#pasteText').value = res.text.trim();
+      checkText(res.text, name + (res.pages ? ` (${res.pages} page${res.pages > 1 ? 's' : ''})` : ''));
+      document.querySelector('.summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      status(err.message || String(err), 'err');
+    }
+  }
+  $('#fileIn').addEventListener('change', e => { handleFile(e.target.files[0]); e.target.value = ''; });
+  const drop = $('#drop'), overlay = $('#overlay'); let dragDepth = 0;
+  window.addEventListener('dragenter', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { dragDepth++; overlay.classList.add('on'); } });
+  window.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) overlay.classList.remove('on'); });
+  window.addEventListener('dragover', e => { e.preventDefault(); });
+  window.addEventListener('drop', e => { e.preventDefault(); dragDepth = 0; overlay.classList.remove('on'); drop.classList.remove('over'); const f = e.dataTransfer?.files?.[0]; if (f) { $('#tab-read').click(); handleFile(f); } });
+  drop.addEventListener('dragover', () => drop.classList.add('over'));
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+
+  function load(k) {
+    current = k;
+    $$('#picker button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === k)));
+    analyseText(SAMPLES[k].text);
+  }
+
+  function analyseText(text, live) {
+    A = FP.analyse(text, model);
+    A.source = text;
+    renderSummary(); renderClauses(); renderMissing();
+    if (!live) resetChat();
+    hoodIndex = firstRisky();
+    if (!$('#view-hood').hidden) renderHood();
+  }
+  function firstRisky() { const c = A.clauses.find(c => c.risk.level === 'high') || A.clauses[0]; return c ? c.id : 0; }
+
+  /* ---------- summary ---------- */
+  function gauge(score, level) {
+    const r = 34, c = Math.PI * r, f = Math.max(0.02, score / 100);
+    const col = `var(--${level === 'high' ? 'high' : level === 'medium' ? 'med' : 'low'})`;
+    return `<svg width="96" height="60" viewBox="0 0 96 60" role="img" aria-label="Risk score ${score} out of 100">
+      <path d="M14 52 A34 34 0 0 1 82 52" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M14 52 A34 34 0 0 1 82 52" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}"/>
+      <text x="48" y="50" text-anchor="middle" font-family="IBM Plex Sans, system-ui" font-size="21" font-weight="600" fill="var(--ink)">${score}</text></svg>`;
+  }
+  function renderSummary() {
+    const n = A.clauses.filter(c => !c.intro).length;
+    $('#verdict').innerHTML = `
+      <span class="kicker">${esc(A.docType.label)} · ${n} clauses${current === 'custom' && sourceName ? ' · ' + esc(sourceName) : ''}</span>
+      <div class="gauge">${gauge(A.docScore, A.verdict.level)}<div><div class="vt">${esc(A.verdict.text)}</div><small style="color:var(--muted)">Risk score out of 100</small></div></div>
+      <div class="counts"><span class="pill high">${A.counts.high} high risk</span><span class="pill medium">${A.counts.medium} watch out</span><span class="pill low">${A.counts.low} fair</span></div>`;
+    let terms = A.terms.map(t => `<div class="term${t.flag ? ' flag' : ''}"><button type="button" data-goto="${t.clause}"><div class="k">${esc(t.label)}</div><div class="v">${esc(t.value)}</div></button></div>`).join('');
+    if (A.apr) {
+      terms += `<div class="term flag"><button type="button" data-goto="${A.terms.find(t => t.label === 'Interest rate')?.clause ?? 0}"><div class="k">Real yearly cost (APR, computed)</div><div class="v">${(A.apr.apr * 100).toFixed(0)}% a year</div></button></div>`;
+    }
+    const rb = A.readBefore.flesch, ra = A.readAfter.flesch;
+    $('#metrics').innerHTML = `<h3>Key terms found <small>Click one to jump to its clause</small></h3>${terms || '<p class="note">No key terms recognised for this document type.</p>'}
+      ${A.apr ? `<p class="note" style="grid-column:1/-1;margin:0">You receive ₹${Math.round(A.apr.net).toLocaleString('en-IN')} after the processing fee and GST, then repay ${A.apr.months} instalments. The interest rate that matches those cash flows is ${(A.apr.monthly * 100).toFixed(2)}% a month, about ${(A.apr.apr * 100).toFixed(0)}% a year, against the ${esc(A.terms.find(t => t.label === 'Interest rate')?.value || '')} quoted.</p>` : ''}
+      <div class="read"><span>Readability before</span><div class="bar before" title="Flesch ${rb}"><i style="width:${rb}%"></i></div>
+      <span>After plain rewrite</span><div class="bar" title="Flesch ${ra}"><i style="width:${ra}%"></i></div>
+      <span></span><span>Flesch Reading Ease ${rb} (${FP.fleschLabel(rb)}) → ${ra} (${FP.fleschLabel(ra)}) · ${A.jargon} legal phrases simplified</span></div>`;
+    $$('#metrics [data-goto]').forEach(b => b.addEventListener('click', () => gotoClause(+b.dataset.goto)));
+  }
+
+  /* ---------- clauses ---------- */
+  let filter = 'all', textView = 'both';
+  function highlight(c) {
+    const t = c.text, lower = t.toLowerCase().replace(/[‘’]/g, "'");
+    const spans = [];
+    c.risk.lex.hits.forEach(h => {
+      const m = lower.match(h.re); if (!m) return;
+      spans.push({ s: m.index, e: m.index + m[0].length, cls: h.good ? 'm-good' : h.w >= 3 ? 'm-high' : 'm-med', why: h.tag + ': ' + h.why });
+    });
+    spans.sort((a, b) => a.s - b.s);
+    let out = '', pos = 0;
+    spans.forEach(sp => { if (sp.s < pos) return; out += esc(t.slice(pos, sp.s)) + `<mark class="${sp.cls}" title="${esc(sp.why)}">${esc(t.slice(sp.s, sp.e))}</mark>`; pos = sp.e; });
+    return out + esc(t.slice(pos));
+  }
+  function clauseHTML(c) {
+    const lvl = c.risk.level, score = Math.round(c.risk.score * 100);
+    const bad = c.risk.lex.hits.filter(h => !h.good), good = c.risk.lex.hits.filter(h => h.good);
+    const flags = bad.concat(lvl === 'low' ? good : []).slice(0, 4).map(h =>
+      `<li><span class="tag ${h.good ? 't-good' : h.w >= 3 ? 't-bad' : 't-warn'}">${esc(h.tag)}</span><span>${esc(h.why)}</span></li>`).join('');
+    const ask = lvl !== 'low' ? (bad.find(h => h.ask) || {}).ask : null;
+    const ents = c.entities.filter(e => e.type !== 'PARTY').slice(0, 6).map(e => `<span class="ent">${e.type} <b>${esc(e.text)}</b></span>`).join('');
+    return `<article class="clause r-${lvl}" id="cl-${c.id}" data-level="${lvl}">
+      <header>${c.num ? `<span class="no">§${esc(c.num)}</span>` : c.intro ? '<span class="no">Preamble</span>' : ''}${c.heading ? `<span class="hd">${esc(c.heading)}</span>` : ''}
+        <span class="chip">${esc(CAT[c.category].label)}</span><span class="pill ${lvl}" title="Risk score ${score}/100">${RISK_LABEL[lvl]} · ${score}</span></header>
+      <p class="orig">${highlight(c)}</p>
+      <div class="plain"><span class="lbl">In plain words</span>${esc(c.plain.text)}</div>
+      ${flags ? `<ul class="flags">${flags}</ul>` : ''}
+      ${ask ? `<div class="ask"><span class="lbl">What you can ask for</span>${esc(ask)}</div>` : ''}
+      <footer>${ents}<button class="link" type="button" data-hood="${c.id}">See how this was read →</button></footer>
+    </article>`;
+  }
+  function renderClauses() {
+    const list = A.clauses.filter(c => filter === 'all' || c.risk.level === filter);
+    const el = $('#clauses');
+    el.className = 'clauses view-' + textView;
+    el.innerHTML = (A.title ? `<div class="doc-title">${esc(A.title)}</div>` : '') +
+      (list.length ? list.map(clauseHTML).join('') : `<div class="card empty">No clauses at this level.</div>`);
+    $$('[data-hood]', el).forEach(b => b.addEventListener('click', () => { hoodIndex = +b.dataset.hood; $('#tab-hood').click(); }));
+  }
+  $$('#filter button').forEach(b => b.addEventListener('click', () => {
+    filter = b.dataset.f; $$('#filter button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderClauses();
+  }));
+  $$('#textview button').forEach(b => b.addEventListener('click', () => {
+    textView = b.dataset.v; $$('#textview button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderClauses();
+  }));
+  function gotoClause(id) {
+    if (filter !== 'all') { filter = 'all'; $$('#filter button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.f === 'all'))); renderClauses(); }
+    const el = $('#cl-' + id); if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }
+
+  function asksText() {
+    const items = A.clauses.filter(c => c.risk.level !== 'low').sort((a, b) => b.risk.score - a.risk.score)
+      .map(c => { const h = c.risk.lex.hits.find(x => !x.good && x.ask); return h ? `${c.num ? 'Clause ' + c.num : 'Clause'}${c.heading ? ' (' + c.heading + ')' : ''}: ${h.ask}` : null; }).filter(Boolean);
+    const miss = A.missing.map(m => 'Please add: ' + m);
+    return `Changes I would like before signing${A.title ? ' the ' + A.title.toLowerCase() : ' this agreement'}:\n\n` + items.concat(miss).map((x, i) => `${i + 1}. ${x}`).join('\n');
+  }
+  function renderMissing() {
+    $('#missing').innerHTML = `<h3>Not in this contract</h3>` + (A.missing.length
+      ? `<ul>${A.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul>`
+      : `<p>No common protections are missing for a ${esc(A.docType.label.toLowerCase())}.</p>`) +
+      `<div style="margin-top:10px"><button class="btn ghost" type="button" id="copyAsks">Copy my list of changes to ask for</button><div id="copyOut"></div></div>`;
+    $('#copyAsks').addEventListener('click', async () => {
+      const t = asksText();
+      try { await navigator.clipboard.writeText(t); $('#copyOut').innerHTML = '<p class="note okmsg">Copied. Paste it into WhatsApp or email to the other side.</p>'; }
+      catch (e) { $('#copyOut').innerHTML = `<textarea class="copybox" readonly>${esc(t)}</textarea>`; $('#copyOut textarea').select(); }
+    });
+  }
+
+  /* ---------- assistant ---------- */
+  const msgs = $('#msgs');
+  function addMsg(html, who) {
+    const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; msgs.appendChild(d);
+    $$('.cref', d).forEach(b => b.addEventListener('click', () => gotoClause(+b.dataset.id)));
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  const cref = c => `<button class="cref" type="button" data-id="${c.id}">${c.num ? 'Clause ' + esc(c.num) : 'Preamble'}${c.heading ? ' · ' + esc(c.heading) : ''}</button>`;
+  function resetChat() {
+    msgs.innerHTML = '';
+    const n = A.clauses.filter(c => !c.intro).length;
+    addMsg(`<p>I have read all ${n} clauses of this ${esc(A.docType.label.toLowerCase())}. ${A.counts.high ? `<b>${A.counts.high}</b> of them could cost you money or rights.` : 'Nothing looks seriously one-sided.'}</p><p>Ask me anything about it, in your own words.</p>`, 'bot');
+    $('#sugg').innerHTML = (SUGGEST[current === 'custom' ? A.docType.type : current] || SUGGEST.custom).map(q => `<button type="button">${esc(q)}</button>`).join('');
+    $$('#sugg button').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
+  }
+  function ask(q) {
+    q = q.trim(); if (!q) return;
+    addMsg(esc(q), 'me');
+    const r = FP.answer(q, A, model);
+    let html = '';
+    if (r.special === 'hello') html = `<p>Namaste! Ask me about deposits, leaving early, late fees, your data, or anything else in this contract.</p>`;
+    else if (r.special === 'verdict') {
+      const top = A.clauses.filter(c => !c.intro).sort((a, b) => b.risk.score - a.risk.score).slice(0, 3);
+      html = `<p><b>${esc(A.verdict.text)}</b> (risk score ${A.docScore}/100). The three clauses to fix first:</p><ul>${top.map(c => `<li>${cref(c)}: ${esc((c.risk.lex.hits.find(h => !h.good) || { why: 'flagged by the risk model' }).why)}</li>`).join('')}</ul>`;
+      if (A.missing.length) html += `<p>Also, ${A.missing.length} common protection${A.missing.length > 1 ? 's are' : ' is'} missing. Ask "What is missing?"</p>`;
+    } else if (r.special === 'missing') {
+      html = A.missing.length ? `<p>These are not in the contract, and you may want them added:</p><ul>${A.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : `<p>I did not find any common protection missing.</p>`;
+    } else if (r.special === 'cost') {
+      if (A.apr) html = `<p>The quoted rate is ${esc(A.terms.find(t => t.label === 'Interest rate').value)}, charged on the original amount. After the processing fee you actually receive ₹${Math.round(A.apr.net).toLocaleString('en-IN')}, and repay ${A.apr.months} EMIs. That works out to an APR of about <b>${(A.apr.apr * 100).toFixed(0)}% a year</b>.</p><p>Ask the lender for the Key Fact Statement, which must show the APR.</p>`;
+      else html = A.terms.length ? `<p>Here are the money terms I found:</p><ul>${A.terms.map(t => `<li>${esc(t.label)}: <b>${esc(t.value)}</b></li>`).join('')}</ul>` : `<p>I could not find clear amounts in this document.</p>`;
+    } else if (r.hits.length) {
+      const c = r.hits[0].c, bad = c.risk.lex.hits.find(h => !h.good);
+      html = `<p>${cref(c)} covers this. In plain words:</p><p>${esc(c.plain.text)}</p>`;
+      if (c.risk.level !== 'low' && bad) html += `<p><span class="pill ${c.risk.level}">${RISK_LABEL[c.risk.level]}</span> ${esc(bad.why)}${bad.ask ? ' ' + esc(bad.ask) : ''}</p>`;
+      else if (c.risk.level === 'low') html += `<p><span class="pill low">Fair</span> This looks standard.</p>`;
+      if (r.hits[1]) html += `<p>Also related: ${cref(r.hits[1].c)}</p>`;
+    } else {
+      html = `<p>I could not find anything about that in this contract. If it matters to you, ask for it to be written in before you sign.</p>`;
+    }
+    const meta = r.special ? `intent: ${r.special}` : `intent: ${CAT[r.intent.category].label}` + (r.hits[0] ? ` · BM25 + topic score ${r.hits[0].s.toFixed(1)}` : '');
+    addMsg(html + `<span class="meta">${esc(meta)}</span>`, 'bot');
+  }
+  $('#askForm').addEventListener('submit', e => { e.preventDefault(); const i = $('#askInput'); ask(i.value); i.value = ''; });
+
+  /* ---------- under the hood ---------- */
+  let hoodIndex = 0;
+  function hbars(probs, labelFn, k) {
+    const arr = Object.entries(probs).sort((a, b) => b[1] - a[1]).slice(0, k || 99);
+    const best = arr[0][0];
+    return `<div class="hbars">${arr.map(([c, p]) => `<span class="${c === best ? 'top-l' : ''}">${esc(labelFn(c))}</span><span class="t ${c === best ? 'top' : ''}" title="${esc(labelFn(c))}: ${(p * 100).toFixed(1)}%"><i style="width:${(p * 100).toFixed(1)}%"></i></span><span class="v">${(p * 100).toFixed(1)}%</span>`).join('')}</div>`;
+  }
+  function renderHood() {
+    if (!A) return;
+    const sel = $('#hoodSel');
+    sel.innerHTML = A.clauses.map(c => `<option value="${c.id}">${c.num ? '§' + esc(c.num) : 'Preamble'} ${c.heading ? esc(c.heading) : esc(c.text.slice(0, 50))}… (${RISK_LABEL[c.risk.level]})</option>`).join('');
+    sel.value = hoodIndex;
+    const c = A.clauses[hoodIndex] || A.clauses[0];
+    $('#hoodText').value = c.text;
+    drawPipe(c.text, c.heading);
+  }
+  $('#hoodSel').addEventListener('change', e => { hoodIndex = +e.target.value; renderHood(); });
+  let hoodTimer;
+  $('#hoodText').addEventListener('input', e => { clearTimeout(hoodTimer); hoodTimer = setTimeout(() => drawPipe(e.target.value, null), 150); });
+
+  function step(n, title, what, body) {
+    return `<div class="step"><div class="n">${n}</div><div class="body"><h3>${title}</h3><p class="what">${what}</p>${body}</div></div>`;
+  }
+  function drawPipe(text, heading) {
+    if (!text.trim()) { $('#pipe').innerHTML = '<p class="note">Type a sentence to see the pipeline.</p>'; return; }
+    const full = (heading ? heading + ': ' : '') + text;
+    const pre = FP.preprocess(full);
+    const cf = FP.catFeatures(full), rf = FP.riskFeatures(full);
+    const cp = model.cat.predict(cf);
+    const why = model.cat.explain(cf, cp.label).filter(x => x.w > 0).slice(0, 8);
+    const rk = FP.hybridRisk(full, model);
+    const ents = FP.entities(text);
+    const pl = FP.plainify(text, A.docType);
+    const stopSet = FP.STOP;
+    let h = '';
+    h += step(1, 'Segmentation', `The document is split on clause numbers (1., 2.1, (a)) and blank lines, with a sentence splitter that does not break on abbreviations like "Rs." or "Pvt." This document gave ${A.clauses.length} segments${A.title ? ' plus the title' : ''}.`,
+      `<div class="code">${heading ? `<b>heading:</b> ${esc(heading)}\n` : ''}<b>clause:</b> ${esc(text)}</div>`);
+    h += step(2, 'Normalisation', 'Lower-case the text and replace amounts with placeholder tokens, so that "Rs. 28,000" and "Rs. 5,00,000" count as the same kind of thing.',
+      `<div class="code">${esc(FP.normalise(full))}</div>`);
+    h += step(3, 'Tokenisation and stopword removal', 'Split into words and drop very common words. The stopword list is tuned for contracts: <i>not, no, without, any, all, only</i> are kept because they change what a clause means.',
+      `<div class="toks">${pre.tokens.map(t => `<span class="tok ${stopSet.has(t) || t.length <= 1 ? 'stop' : ''}">${esc(t)}</span>`).join('')}</div>`);
+    h += step(4, 'Stemming', 'Reduce words to a common stem so that "terminate", "terminated" and "terminates" become one feature.',
+      `<div class="toks">${pre.kept.map((t, i) => `<span class="tok">${esc(t)}${pre.stems[i] !== t ? ` <span class="arr">→</span> ${esc(pre.stems[i])}` : ''}</span>`).join('')}</div>`);
+    const kws = [...new Set(cf.filter(f => f.startsWith('KW_')))], lexs = [...new Set(rf.filter(f => f.startsWith('LEX_')))];
+    h += step(5, 'Features: unigrams, bigrams and engineered features', `${pre.stems.length} unigrams and ${pre.bigrams.length} bigrams. The topic model also gets gazetteer features (green); the risk model also gets rule-hit features (yellow). Each engineered feature is counted 3 times to give it extra weight.`,
+      `<div class="toks">${pre.bigrams.map(b => `<span class="tok bi">${esc(b)}</span>`).join('')}${kws.map(k => `<span class="tok kw">${k} ×3</span>`).join('')}${lexs.map(k => `<span class="tok lexf">${k} ×${3 * rf.filter(f => f === k).length / 3}</span>`).join('')}</div>`);
+    h += step(6, 'Topic classification (Multinomial Naive Bayes)', 'P(topic | words) ∝ P(topic) × Π P(word | topic), with Laplace smoothing (α = 0.3) and computed in log space. Bars show the probability of each of the 12 topics.',
+      `<div class="two"><div>${hbars(cp.probs, c => CAT[c].label)}</div><div><span class="lbl">Words that pushed it to "${esc(CAT[cp.label].label)}"</span>
+       <table class="t"><thead><tr><th>Feature</th><th class="r">Log-likelihood ratio</th></tr></thead><tbody>${why.map(w => `<tr><td><code>${esc(w.f)}</code></td><td class="r">+${w.w.toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="2">No known words</td></tr>'}</tbody></table></div></div>`);
+    const hits = rk.lex.hits;
+    h += step(7, 'Risk scoring (hybrid)', `A second Naive Bayes model estimates low / medium / high risk from the words. In parallel, a rule lexicon of ${FP.LEX.length} legal red-flag and protective patterns fires. Actor detection checks who holds the power: here it is <b>${rk.lex.actor === 'reader' ? 'you (the reader)' : 'the other side'}</b>, so ${rk.lex.actor === 'reader' ? 'flexibility words such as "at any time" count in your favour' : 'flexibility words count against you'}.`,
+      `<div class="two"><div><span class="lbl">Statistical model</span>${hbars({ low: rk.mlProbs.low || 0, medium: rk.mlProbs.medium || 0, high: rk.mlProbs.high || 0 }, c => RISK_LABEL[c])}</div>
+       <div><span class="lbl">Rule lexicon hits</span><table class="t"><thead><tr><th>Matched text</th><th>Rule</th><th class="r">Weight</th></tr></thead><tbody>${hits.map(x => `<tr><td><mark class="${x.good ? 'm-good' : x.w >= 3 ? 'm-high' : 'm-med'}">${esc(x.match)}</mark></td><td>${esc(x.tag)}</td><td class="r">${x.w > 0 ? '+' : ''}${x.w}</td></tr>`).join('') || '<tr><td colspan="3">No rules fired</td></tr>'}</tbody></table></div></div>
+       <div class="formula">ML part = P(high) + 0.5 × P(medium) = ${rk.mlProbs.high.toFixed(2)} + 0.5 × ${(rk.mlProbs.medium || 0).toFixed(2)} = <b>${rk.ml.toFixed(2)}</b><br>
+       Rule part = 1 − e<sup>−sum/3</sup> with sum = ${rk.lex.sum} → <b>${rk.lexPart.toFixed(2)}</b><br>
+       Score = ${FP.RISK_W} × ${rk.ml.toFixed(2)} + ${(1 - FP.RISK_W).toFixed(1)} × ${rk.lexPart.toFixed(2)} = <b>${rk.score.toFixed(2)}</b> → <b>${RISK_LABEL[rk.level]}</b> (high ≥ ${FP.T_HIGH}, watch out ≥ ${FP.T_MED})</div>`);
+    h += step(8, 'Named entity recognition', 'Regular-expression patterns pick out money (including lakh and crore), percentages, durations, dates, parties, laws and places. These fill the key-terms panel.',
+      ents.length ? `<div class="toks">${ents.map(e => `<span class="ent">${e.type} <b>${esc(e.text)}</b></span>`).join('')}</div>` : '<p class="note">No entities in this text.</p>');
+    h += step(9, 'Plain-language rewriting', `Legal phrases are swapped for everyday words, the reader's party (${esc(A.docType.you.join(' / '))}) becomes "you", pronouns that refer to the reader are resolved, and verbs are fixed to agree with "you".`,
+      `<table class="t"><thead><tr><th>Legal wording</th><th>Plain wording</th></tr></thead><tbody>${pl.changes.map(x => `<tr><td>${esc(x.from)}</td><td>${esc(x.to)}</td></tr>`).join('') || '<tr><td colspan="2">No legal phrases to replace</td></tr>'}</tbody></table>
+       <div class="formula" style="font-family:var(--font-doc);font-size:16px">${esc(pl.text)}</div>`);
+    // document-level
+    const tr = A.clauses.filter(c => !c.intro).map(c => [c, c.textrank]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const mx = tr.length ? tr[0][1] : 1;
+    h += step(10, 'Document level: type detection and TextRank', 'The document type is chosen by counting type-specific keywords. TextRank builds a graph where clauses are nodes and edges are TF-IDF cosine similarities, then runs PageRank: the highest-ranked clauses are the most central to the document.',
+      `<div class="two"><div><span class="lbl">Document type</span>${hbars(A.docType.probs, k => FP.DOCTYPES[k].label)}</div>
+       <div><span class="lbl">Most central clauses (TextRank)</span><div class="hbars">${tr.map(([c, s]) => `<span>${c.num ? '§' + esc(c.num) : ''} ${esc(c.heading || c.text.slice(0, 16))}</span><span class="t" title="PageRank ${s.toFixed(4)}"><i style="width:${(s / mx * 100).toFixed(0)}%"></i></span><span class="v">${s.toFixed(3)}</span>`).join('')}</div></div></div>`);
+    $('#pipe').innerHTML = h;
+  }
+
+  /* ---------- performance ---------- */
+  function seq(v, max) { // single-hue sequential fill for heatmap cells
+    const t = max ? v / max : 0;
+    return v ? `color-mix(in srgb, var(--accent) ${Math.round(12 + 78 * t)}%, var(--paper))` : 'var(--bg)';
+  }
+  function renderPerf() {
+    if (!cvCache) cvCache = (!added && FP_DATA.cv) || FP.crossValidate(rows, 5, 42, { lr: false });
+    const cv = cvCache, h = cv.riskHybrid.per.high;
+    $('#perfIntro').textContent = `Stratified ${cv.k}-fold cross-validation on ${cv.n} hand-labelled clauses (12 topics, 3 risk levels): each clause is predicted by a model that never saw it during training.`;
+    $('#tiles').innerHTML = [
+      ['Topic accuracy', pct(cv.category.acc), `macro-F1 ${cv.category.macroF1.toFixed(2)} · 12 classes (chance ≈ 8%)`],
+      ['Risk accuracy (hybrid)', pct(cv.riskHybrid.acc), `macro-F1 ${cv.riskHybrid.macroF1.toFixed(2)} · 3 classes (chance ≈ 33%)`],
+      ['High-risk recall', pct(h.r), 'share of truly risky clauses it catches'],
+      ['High-risk precision', pct(h.p), 'share of its red flags that are right']
+    ].map(([k, v, s]) => `<div class="card tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+    const cmp = { 'Naive Bayes only': cv.riskNB.acc, 'Rule lexicon only': cv.riskLex.acc, 'Hybrid (FinePrint)': cv.riskHybrid.acc };
+    $('#cmpBars').innerHTML = `<div class="hbars" style="grid-template-columns:170px minmax(0,1fr) 52px">${Object.entries(cmp).map(([k, v], i) => `<span class="${i === 2 ? 'top-l' : ''}">${k}</span><span class="t ${i === 2 ? 'top' : ''}" title="${k}: ${(v * 100).toFixed(1)}% accuracy"><i style="width:${(v * 100).toFixed(1)}%"></i></span><span class="v">${(v * 100).toFixed(1)}%</span>`).join('')}</div>`;
+    const rt = ['riskNB', 'riskLex', 'riskHybrid'], rn = ['Naive Bayes only', 'Rule lexicon only', 'Hybrid'];
+    $('#riskTable').innerHTML = `<table class="t"><thead><tr><th>Detector</th><th class="r">Accuracy</th><th class="r">Macro-F1</th><th class="r">High precision</th><th class="r">High recall</th></tr></thead><tbody>${rt.map((k, i) => `<tr><td>${rn[i]}</td><td class="r">${pct(cv[k].acc)}</td><td class="r">${cv[k].macroF1.toFixed(2)}</td><td class="r">${pct(cv[k].per.high.p)}</td><td class="r">${pct(cv[k].per.high.r)}</td></tr>`).join('')}</tbody></table>`;
+    const m = cv.category, cls = m.classes, mx = Math.max(...cls.map(a => Math.max(...cls.map(b => m.cm[a][b]))));
+    $('#cm').innerHTML = `<table class="cm"><thead><tr><th>True ↓ / Predicted →</th>${cls.map(c => `<th class="rot"><span>${esc(CAT[c].label)}</span></th>`).join('')}</tr></thead><tbody>${cls.map(a => `<tr><th style="text-align:right">${esc(CAT[a].label)}</th>${cls.map(b => { const v = m.cm[a][b]; return `<td style="background:${seq(v, mx)};color:${v / mx > .5 ? 'var(--paper)' : 'var(--ink)'};${a === b ? 'font-weight:600' : ''}" title="True ${esc(CAT[a].label)}, predicted ${esc(CAT[b].label)}: ${v}">${v || ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+    $('#perClass').innerHTML = `<table class="t"><thead><tr><th>Topic</th><th class="r">Clauses</th><th class="r">Precision</th><th class="r">Recall</th><th class="r">F1</th></tr></thead><tbody>${cls.map(c => `<tr><td>${esc(CAT[c].label)}</td><td class="r">${m.per[c].n}</td><td class="r">${m.per[c].p.toFixed(2)}</td><td class="r">${m.per[c].r.toFixed(2)}</td><td class="r">${m.per[c].f.toFixed(2)}</td></tr>`).join('')}</tbody></table>`;
+    $('#words').innerHTML = cls.map(c => `<div><b>${esc(CAT[c].label)}</b><div class="toks">${model.cat.topFeatures(c, 8).map(f => `<span class="tok ${f.f.startsWith('KW_') ? 'kw' : f.f.includes(' ') ? 'bi' : ''}">${esc(f.f)}</span>`).join('')}</div></div>`).join('');
+    const addCat = $('#addCat'); if (!addCat.options.length) addCat.innerHTML = Object.keys(CAT).map(c => `<option value="${c}">${esc(CAT[c].label)}</option>`).join('');
+  }
+  $('#addForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = $('#addText').value.trim(); if (text.split(/\s+/).length < 4) { $('#addNote').textContent = 'Write a full clause (at least a few words).'; return; }
+    const t0 = performance.now();
+    rows = rows.concat([{ category: $('#addCat').value, risk: $('#addRisk').value, text }]);
+    added++; model = FP.train(rows, self.FP_LR || null, { lr: !!self.FP_LR }); if (self.FP_LR) rows.slice(-added).forEach(r => FP.learnCorrection(model, r)); cvCache = null;
+    const ms = (performance.now() - t0).toFixed(1);
+    if (A) analyseText(A.source);
+    renderPerf();
+    $('#addNote').innerHTML = `<span class="okmsg">Added. Retrained on ${rows.length} clauses in ${ms} ms.</span> The analysis on the first tab now uses the new model.`;
+    $('#addText').value = '';
+  });
+
+  /* ---------- about ---------- */
+  function renderAbout() {
+    if (!$('#arch').innerHTML) $('#arch').innerHTML = ARCH;
+    const byCat = {}; rows.forEach(r => byCat[r.category] = (byCat[r.category] || 0) + 1);
+    const byRisk = { low: 0, medium: 0, high: 0 }; rows.forEach(r => byRisk[r.risk]++);
+    const mx = Math.max(...Object.values(byCat));
+    $('#aboutStats').innerHTML = `<h2>Dataset</h2><p>${rows.length} clauses written and labelled for this project, from rental, loan, app, employment, education and service contracts in an Indian context.</p>
+      <span class="lbl">Clauses per topic</span><div class="hbars" style="grid-template-columns:130px minmax(0,1fr) 30px">${Object.keys(CAT).map(c => `<span>${esc(CAT[c].label)}</span><span class="t" title="${esc(CAT[c].label)}: ${byCat[c] || 0} clauses"><i style="width:${((byCat[c] || 0) / mx * 100).toFixed(0)}%"></i></span><span class="v">${byCat[c] || 0}</span>`).join('')}</div>
+      <p style="margin-top:12px"><span class="pill high">${byRisk.high} high</span> <span class="pill medium">${byRisk.medium} medium</span> <span class="pill low">${byRisk.low} low</span></p>
+      <h2 style="margin-top:16px">Tech stack</h2><p>Plain JavaScript, HTML and CSS. Every model is implemented from scratch with no ML library, so the whole app runs offline in a browser. A Python version with scikit-learn is included for comparison.</p>`;
+  }
+  const ARCH = `<svg viewBox="0 0 760 250" role="img" aria-label="FinePrint architecture: contract text flows through preprocessing into four analysers, which feed the report and the assistant">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+    <style>.bx{fill:var(--paper);stroke:var(--line);stroke-width:1.5}.ac{fill:var(--accent-soft);stroke:var(--accent)}.tx{font:500 12.5px 'IBM Plex Sans',system-ui,sans-serif;fill:var(--ink)}.sm{font:11px 'IBM Plex Sans',system-ui,sans-serif;fill:var(--muted)}.ln{stroke:var(--muted);stroke-width:1.3;fill:none;marker-end:url(#ah)}</style>
+    <rect class="bx" x="6" y="98" width="104" height="52" rx="8"/><text class="tx" x="58" y="120" text-anchor="middle">Contract text</text><text class="sm" x="58" y="137" text-anchor="middle">pasted or sample</text>
+    <rect class="bx" x="140" y="88" width="132" height="72" rx="8"/><text class="tx" x="206" y="110" text-anchor="middle">Preprocessing</text><text class="sm" x="206" y="127" text-anchor="middle">segment · normalise</text><text class="sm" x="206" y="142" text-anchor="middle">tokenise · stem · n-grams</text>
+    <rect class="bx ac" x="310" y="8" width="170" height="46" rx="8"/><text class="tx" x="395" y="28" text-anchor="middle">Topic classifier</text><text class="sm" x="395" y="44" text-anchor="middle">Naive Bayes + gazetteer</text>
+    <rect class="bx ac" x="310" y="66" width="170" height="46" rx="8"/><text class="tx" x="395" y="86" text-anchor="middle">Risk scorer</text><text class="sm" x="395" y="102" text-anchor="middle">Naive Bayes + rules + actor</text>
+    <rect class="bx ac" x="310" y="124" width="170" height="46" rx="8"/><text class="tx" x="395" y="144" text-anchor="middle">Entity extractor</text><text class="sm" x="395" y="160" text-anchor="middle">money · % · durations · dates</text>
+    <rect class="bx ac" x="310" y="182" width="170" height="46" rx="8"/><text class="tx" x="395" y="202" text-anchor="middle">Plain-language rewriter</text><text class="sm" x="395" y="218" text-anchor="middle">lexical swap · "you" · agreement</text>
+    <rect class="bx" x="520" y="40" width="112" height="72" rx="8"/><text class="tx" x="576" y="64" text-anchor="middle">Report</text><text class="sm" x="576" y="81" text-anchor="middle">verdict · key terms</text><text class="sm" x="576" y="96" text-anchor="middle">APR · missing items</text>
+    <rect class="bx" x="520" y="140" width="112" height="72" rx="8"/><text class="tx" x="576" y="164" text-anchor="middle">Index</text><text class="sm" x="576" y="181" text-anchor="middle">TF-IDF · BM25</text><text class="sm" x="576" y="196" text-anchor="middle">TextRank</text>
+    <rect class="bx ac" x="660" y="88" width="94" height="72" rx="8"/><text class="tx" x="707" y="112" text-anchor="middle">Assistant</text><text class="sm" x="707" y="129" text-anchor="middle">intent +</text><text class="sm" x="707" y="144" text-anchor="middle">retrieval</text>
+    <path class="ln" d="M110 124H138"/>
+    <path class="ln" d="M272 112C292 112 292 31 308 31"/><path class="ln" d="M272 118C292 118 292 89 308 89"/><path class="ln" d="M272 130C292 130 292 147 308 147"/><path class="ln" d="M272 136C292 136 292 205 308 205"/>
+    <path class="ln" d="M480 31C500 31 500 66 518 66"/><path class="ln" d="M480 89H518"/><path class="ln" d="M480 147C500 147 500 86 518 86"/><path class="ln" d="M480 205C500 205 500 176 518 176"/>
+    <path class="ln" d="M632 76C646 76 646 110 658 110"/><path class="ln" d="M632 176C646 176 646 138 658 138"/>
+  </svg>`;
+
+  /* ---------- boot ---------- */
+  load('rental');
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

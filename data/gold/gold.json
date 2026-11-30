@@ -1,0 +1,7 @@
+{
+ "g1_bengaluru_lessor.txt": {"type":"rental","state":"KA","parties":[["nagaraj","them"],["rohit kumar singh","you"]],"term":11,"start":"2026-04-01","rent":25000,"deposit":250000,"flag":["3","10"],"ok":["1","2","6","7","8","9","11"]},
+ "g2_mumbai_leave_license.txt": {"type":"rental","state":"MH","parties":[["sunita prakash deshpande","them"],["aniket vijay patil","you"]],"term":24,"start":"2026-06-01","rent":35000,"deposit":105000,"flag":["6"],"ok":["1","2","3","4","5","7","8","9","10","11"]},
+ "g3_mysuru_two_tenants.txt": {"type":"rental","state":"KA","parties":[["lakshmamma","them"],["arjun rao","you"]],"term":11,"start":"2026-07-15","rent":12000,"deposit":100000,"flag":["3","4","5","6","7"],"ok":["1","8"]},
+ "g4_bengaluru_loan.txt": {"type":"loan","state":"KA","parties":[["suvidha credit finance limited","them"],["priya nair","you"]],"loan":300000,"emi":10846,"flag":["5","7","8","9","10"],"ok":["1","2","3"]},
+ "g5_appointment_letter.txt": {"type":"job","state":"KA","parties":[["zentrix systems private limited","them"],["sandeep kulkarni","you"]],"salary":1250000,"flag":["4","5","6","7"],"ok":["1","2","8"]}
+}

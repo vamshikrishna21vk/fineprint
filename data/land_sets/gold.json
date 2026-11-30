@@ -1,0 +1,139 @@
+{
+ "a_clean_farm": {
+  "verdict": "amber",
+  "lit": [],
+  "issues": [],
+  "search": {}
+ },
+ "a2_clean_farm_searched": {
+  "verdict": "green",
+  "lit": [],
+  "issues": [],
+  "search": {
+   "ecourts_result.txt": "ecourts",
+   "hc_result.txt": "hc",
+   "rccms_result.txt": "rccms"
+  }
+ },
+ "b_injunction": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "injunction",
+    "status": "pending",
+    "caseNo": "O.S. 245/2019"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "c_mutation_dispute": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "mutation",
+    "status": "pending",
+    "caseNo": "RRT(DIS) 34/2021-22"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "d_acquisition": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "acquisition",
+    "status": "unknown"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "e_closed_case": {
+  "verdict": "amber",
+  "lit": [
+   {
+    "k": "title",
+    "status": "closed",
+    "caseNo": "O.S. 112/2010"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "f_seller_not_owner": {
+  "verdict": "red",
+  "lit": [],
+  "issues": [
+   "seller",
+   "coowner"
+  ],
+  "search": {}
+ },
+ "g_ptcl": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "ptcl"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "h_kannada_stay": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "injunction",
+    "status": "pending",
+    "caseNo": "O.S. 245/2019"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "i_bank": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "bank"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ },
+ "j_search_possible": {
+  "verdict": "amber",
+  "lit": [
+   {
+    "k": "case",
+    "possible": true
+   }
+  ],
+  "issues": [],
+  "search": {
+   "ecourts_result.txt": "ecourts",
+   "hc_result.txt": "hc",
+   "rccms_result.txt": "rccms"
+  }
+ },
+ "k_assurance_only": {
+  "verdict": "amber",
+  "lit": [],
+  "issues": [],
+  "search": {}
+ },
+ "l_partition_suit": {
+  "verdict": "red",
+  "lit": [
+   {
+    "k": "partition",
+    "status": "pending",
+    "caseNo": "O.S. 78/2024"
+   }
+  ],
+  "issues": [],
+  "search": {}
+ }
+}
