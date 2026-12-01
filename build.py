@@ -55,7 +55,8 @@ pdfjs += f";window.pdfjsLib={{getDocument:{names['getDocument']},GlobalWorkerOpt
 worker = (LIB / "pdf.worker.min.mjs").read_text(encoding="utf-8")
 jszip = (LIB / "jszip.min.js").read_text(encoding="utf-8")
 safe = lambda js: js.replace("</script", "<\\/script")
-html = html.replace("/*__JSZIP__*/", safe(jszip)).replace("/*__PDFWORKER__*/", safe(worker)).replace("/*__PDFJS__*/", safe(pdfjs))
+compat = (ROOT / "src/parts/compat.js").read_text(encoding="utf-8")
+html = html.replace("/*__COMPAT__*/", safe(compat)).replace("/*__JSZIP__*/", safe(jszip)).replace("/*__PDFWORKER__*/", safe(worker)).replace("/*__PDFJS__*/", safe(pdfjs))
 
 out = ROOT / "dist"
 out.mkdir(exist_ok=True)
@@ -63,7 +64,7 @@ college = ROOT / "src" / "app_college.html"
 if college.exists():   # the original project version with "Under the hood" and model evaluation, for the viva
     c = college.read_text(encoding="utf-8")
     c = c.replace("/*__ENGINE__*/", engine_js.replace("</script", "<\\/script")).replace("/*__DATA__*/", data_js.replace("</", "<\\/"))
-    c = c.replace("/*__JSZIP__*/", safe(jszip)).replace("/*__PDFWORKER__*/", safe(worker)).replace("/*__PDFJS__*/", safe(pdfjs))
+    c = c.replace("/*__COMPAT__*/", safe(compat)).replace("/*__JSZIP__*/", safe(jszip)).replace("/*__PDFWORKER__*/", safe(worker)).replace("/*__PDFJS__*/", safe(pdfjs))
     (out / "fineprint_project_demo.html").write_text(c, encoding="utf-8")
 out.mkdir(exist_ok=True)
 (out / "index.html").write_text(html, encoding="utf-8")
